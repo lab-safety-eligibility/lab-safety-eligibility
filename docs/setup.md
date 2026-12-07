@@ -12,10 +12,10 @@
 dotnet restore LabSafety.sln
 dotnet build LabSafety.sln -c Release
 dotnet test LabSafety.sln
-dotnet run --project PresentationLayer
+dotnet run --project Presentation
 ```
 
-The default connection string is in `PresentationLayer/appsettings.json`. Override it with:
+The default connection string is in `Presentation/appsettings.json`. Override it with:
 
 ```bash
 export ConnectionStrings__Default="Host=localhost;Port=5432;Database=labsafety;Username=postgres;Password=postgres"
@@ -34,16 +34,16 @@ curl http://localhost:8080/health
 
 ## Database
 
-EF Core migrations live in `DataAccessLayer/Migrations`. Add a migration with:
+EF Core migrations live in `DataAccess/Migrations`. Add a migration with:
 
 ```bash
-dotnet ef migrations add <Name> -p DataAccessLayer -s PresentationLayer
+dotnet ef migrations add <Name> -p DataAccess -s Presentation
 ```
 
 Apply migrations with:
 
 ```bash
-dotnet ef database update -p DataAccessLayer -s PresentationLayer
+dotnet ef database update -p DataAccess -s Presentation
 ```
 
 ## Tests

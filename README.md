@@ -27,10 +27,10 @@ All data is synthetic. No real personal data is stored.
 ## Repository layout
 
 ```text
-SharedLibrary/          domain entities and repository interfaces
-DataAccessLayer/        EF Core context, repositories, migrations, seed data
-BusinessLayer/          eligibility rules and services
-PresentationLayer/      MVC controllers, Razor views, Dockerfile
+Shared/          domain entities and repository interfaces
+DataAccess/        EF Core context, repositories, migrations, seed data
+Business/          eligibility rules and services
+Presentation/      MVC controllers, Razor views, Dockerfile
 Testing/                unit and integration tests
 docker/                 local configuration examples
 docs/                   requirements, design notes, test evidence
@@ -45,7 +45,7 @@ Requirements: .NET 8 SDK and PostgreSQL 16.
 dotnet restore LabSafety.sln
 dotnet build LabSafety.sln -c Release
 dotnet test LabSafety.sln
-dotnet run --project PresentationLayer
+dotnet run --project Presentation
 ```
 
 The default connection string points to `localhost:5432` with database `labsafety`, user
