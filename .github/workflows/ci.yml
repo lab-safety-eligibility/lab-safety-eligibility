@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore LabSafety.sln
+
+      - name: Build
+        run: dotnet build LabSafety.sln --no-restore -c Release
+
+      - name: Test
+        run: dotnet test LabSafety.sln --no-build -c Release --collect:"XPlat Code Coverage" --results-directory ./TestResults
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: TestResults
+
+      - name: Build container image
+        run: docker build -f PresentationLayer/Dockerfile -t lab-safety-eligibility:ci .
