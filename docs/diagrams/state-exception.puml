@@ -1,0 +1,10 @@
+@startuml
+[*] --> Requested
+Requested --> Approved : coordinator approves
+Requested --> Rejected : coordinator rejects
+Approved --> Expired : end date passes
+Approved --> Revoked : coordinator revokes
+Rejected --> [*]
+Expired --> [*]
+Revoked --> [*]
+@enduml

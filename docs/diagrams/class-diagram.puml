@@ -1,0 +1,59 @@
+@startuml
+class Person {
+  +Guid Id
+  +string FullName
+  +string Email
+  +PersonRole Role
+}
+class TrainingType {
+  +Guid Id
+  +string Name
+  +int ValidityMonths
+}
+class TrainingRecord {
+  +Guid Id
+  +Guid PersonId
+  +Guid TrainingTypeId
+  +DateOnly CompletedOn
+  +DateOnly ExpiresOn
+}
+class LabCategory {
+  +Guid Id
+  +string Name
+}
+class Lab {
+  +Guid Id
+  +string Name
+  +Guid LabCategoryId
+}
+class LabCategoryTrainingRequirement {
+  +Guid LabCategoryId
+  +Guid TrainingTypeId
+}
+class AccessException {
+  +Guid Id
+  +Guid PersonId
+  +Guid LabCategoryId
+  +DateOnly StartsOn
+  +DateOnly EndsOn
+  +ExceptionStatus Status
+  +string RequestedBy
+  +string ApprovedBy
+}
+class AuditEntry {
+  +Guid Id
+  +DateTimeOffset CreatedAt
+  +string Actor
+  +string Action
+  +string EntityType
+  +string EntityId
+}
+
+Person "1" -- "*" TrainingRecord
+TrainingType "1" -- "*" TrainingRecord
+LabCategory "1" -- "*" Lab
+LabCategory "1" -- "*" LabCategoryTrainingRequirement
+TrainingType "1" -- "*" LabCategoryTrainingRequirement
+Person "1" -- "*" AccessException
+LabCategory "1" -- "*" AccessException
+@enduml

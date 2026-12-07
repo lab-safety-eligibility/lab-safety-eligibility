@@ -1,0 +1,13 @@
+@startuml
+actor Coordinator
+participant "EligibilityController" as C
+participant "EligibilityService" as S
+participant "TrainingRecordRepository" as R
+
+Coordinator -> C: check(personId, labId, date)
+C -> R: list records for person
+R --> C: training records
+C -> S: check(records, required trainings, date)
+S --> C: eligible, missing, expired
+C --> Coordinator: result
+@enduml
