@@ -2,7 +2,7 @@ services:
   web:
     build:
       context: .
-      dockerfile: PresentationLayer/Dockerfile
+      dockerfile: Presentation/Dockerfile
     container_name: labsafety-web
     environment:
       ASPNETCORE_ENVIRONMENT: Production

@@ -1,5 +1,5 @@
-using BusinessLayer.Services;
-using SharedLibrary.Entities;
+using Business.Services;
+using Shared.Entities;
 
 namespace Testing;
 

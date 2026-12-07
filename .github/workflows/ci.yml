@@ -33,4 +33,4 @@ jobs:
           path: TestResults
 
       - name: Build container image
-        run: docker build -f PresentationLayer/Dockerfile -t lab-safety-eligibility:ci .
+        run: docker build -f Presentation/Dockerfile -t lab-safety-eligibility:ci .
