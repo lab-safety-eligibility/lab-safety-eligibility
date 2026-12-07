@@ -1,0 +1,47 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="py-4">
+    <h1 class="display-6">Lab Safety Eligibility</h1>
+    <p class="lead">
+        Training records and access checks for shared laboratories. The first slice covers people,
+        training types, lab categories, and the eligibility rule.
+    </p>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Week 0 skeleton</h5>
+                <p class="card-text">
+                    The MVC shell, database context, health endpoint, and CI pipeline are in place.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Eligibility rule</h5>
+                <p class="card-text">
+                    A person is eligible for a lab category only when every required training is valid
+                    on the check date.
+                </p>
+                <a class="btn btn-sm btn-outline-primary" asp-controller="Eligibility" asp-action="Index">Open eligibility page</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Delivery flow</h5>
+                <p class="card-text">
+                    Work moves through short-lived branches, pull requests, reviews, and a green CI
+                    check before it reaches main.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
