@@ -1,7 +1,7 @@
-using BusinessLayer.Services;
+using Business.Services;
 using Moq;
-using SharedLibrary.Entities;
-using SharedLibrary.Repositories;
+using Shared.Entities;
+using Shared.Repositories;
 
 namespace Testing;
 
