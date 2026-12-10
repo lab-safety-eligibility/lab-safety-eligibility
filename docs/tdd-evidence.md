@@ -17,6 +17,8 @@ the eligibility rule.
 | Cycle | Issue | Test | RED commit | GREEN commit | Refactor | CI run |
 |---|---|---|---|---|---|---|
 | US-03 | #17 | `CheckForLabAsync_ReturnsEligible_WhenAllRequiredTrainingsAreValid` | `04fac7f` | `1129975` | — | RED [47930375916](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/47930375916); GREEN [48157653408](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/48157653408) |
+| US-01 | #15 | `Create_DerivesExpiryFromValidityPeriod` | `13128ef` | `8b1c1c8` | — | RED [48158595187](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/48158595187); GREEN [48625598223](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/48625598223) |
+| US-02 | #16 | `GetRequirementsAsync_ReturnsRequiredTrainingTypes` | `4036ce4` | `8fee8ec` | — | RED [48158598789](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/48158598789); GREEN [48625689276](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/48625689276) |
 
 ## Notes
 
@@ -24,3 +26,5 @@ the eligibility rule.
 - GREEN commits make the check pass.
 - Refactor commits keep the tests green.
 - US-03 RED failed because `CheckForLabAsync` did not exist; GREEN loads the lab category requirements and reuses the eligibility rule.
+- US-01 GREEN adds `TrainingRecord.Create`, which derives `ExpiresOn` from `CompletedOn` and `ValidityMonths`.
+- US-02 GREEN adds `ILabCategoryRepository` and `LabCategoryService` so category requirements can be loaded with their training types.
