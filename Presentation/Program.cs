@@ -16,8 +16,10 @@ builder.Services.AddDbContext<LabSafetyDbContext>(options => options.UseNpgsql(c
 builder.Services.AddScoped<IPersonRepository, PersonRepository>();
 builder.Services.AddScoped<ITrainingRecordRepository, TrainingRecordRepository>();
 builder.Services.AddScoped<ILabRepository, LabRepository>();
+builder.Services.AddScoped<ILabCategoryRepository, LabCategoryRepository>();
 builder.Services.AddScoped<IAuditRepository, AuditRepository>();
 builder.Services.AddScoped<IEligibilityService, EligibilityService>();
+builder.Services.AddScoped<LabCategoryService>();
 
 builder.Services.AddHealthChecks().AddDbContextCheck<LabSafetyDbContext>("database");
 builder.Services.AddEndpointsApiExplorer();
