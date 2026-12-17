@@ -20,6 +20,7 @@ builder.Services.AddScoped<ILabCategoryRepository, LabCategoryRepository>();
 builder.Services.AddScoped<IAuditRepository, AuditRepository>();
 builder.Services.AddScoped<IEligibilityService, EligibilityService>();
 builder.Services.AddScoped<LabCategoryService>();
+builder.Services.AddScoped<TrainingExpiryService>();
 
 builder.Services.AddHealthChecks().AddDbContextCheck<LabSafetyDbContext>("database");
 builder.Services.AddEndpointsApiExplorer();
