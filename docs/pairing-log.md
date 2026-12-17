@@ -5,6 +5,7 @@
 | 2026-12-08 | Esat + Hakan | #17 | Load the lab requirements in the service and keep the pure rule testable. |
 | 2026-12-10 | Beşir + Alihan | #15 | Expiry belongs to the record; derive it from the training type's validity period. |
 | 2026-12-10 | Beşir + Alihan | #16 | Category requirements need a repository that includes the training type navigation. |
+| 2026-12-18 | Beşir + Esat | #18 | The 30-day window is a service filter; include the boundary and exclude expired records. |
 
 ## Notes
 

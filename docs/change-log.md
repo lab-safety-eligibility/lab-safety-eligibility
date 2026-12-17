@@ -11,6 +11,12 @@ The baseline covers US-01 to US-06 as described in `requirements.md`.
 | 2026-12-10 | Derived training expiry | #15 | #24 |
 | 2026-12-10 | Lab category requirements | #16 | #25 |
 
+## Iteration 2
+
+| Date | Change | Issue | PR |
+|---|---|---|---|
+| 2026-12-18 | 30-day expiry list | #18 | #30 |
+
 ## CR-01 — Chemistry labs require Chemical Waste Management
 
 | Field | Value |
