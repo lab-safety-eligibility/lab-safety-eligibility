@@ -17,10 +17,12 @@ builder.Services.AddScoped<IPersonRepository, PersonRepository>();
 builder.Services.AddScoped<ITrainingRecordRepository, TrainingRecordRepository>();
 builder.Services.AddScoped<ILabRepository, LabRepository>();
 builder.Services.AddScoped<ILabCategoryRepository, LabCategoryRepository>();
+builder.Services.AddScoped<IAccessExceptionRepository, AccessExceptionRepository>();
 builder.Services.AddScoped<IAuditRepository, AuditRepository>();
 builder.Services.AddScoped<IEligibilityService, EligibilityService>();
 builder.Services.AddScoped<LabCategoryService>();
 builder.Services.AddScoped<TrainingExpiryService>();
+builder.Services.AddScoped<ExceptionApprovalService>();
 
 builder.Services.AddHealthChecks().AddDbContextCheck<LabSafetyDbContext>("database");
 builder.Services.AddEndpointsApiExplorer();
