@@ -23,6 +23,7 @@ builder.Services.AddScoped<IEligibilityService, EligibilityService>();
 builder.Services.AddScoped<LabCategoryService>();
 builder.Services.AddScoped<TrainingExpiryService>();
 builder.Services.AddScoped<ExceptionApprovalService>();
+builder.Services.AddScoped<AuditService>();
 
 builder.Services.AddHealthChecks().AddDbContextCheck<LabSafetyDbContext>("database");
 builder.Services.AddEndpointsApiExplorer();
