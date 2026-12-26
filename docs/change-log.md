@@ -24,6 +24,7 @@ The baseline covers US-01 to US-06 as described in `requirements.md`.
 |---|---|---|---|
 | 2026-12-23 | Audit recording service | #20 | #39 |
 | 2026-12-26 | Chemistry waste upgrade | #36 | #40 |
+| 2026-12-26 | Maximum exception duration | #37 | #41 |
 
 ## CR-01 — Chemistry labs require Chemical Waste Management
 
@@ -46,5 +47,5 @@ The baseline covers US-01 to US-06 as described in `requirements.md`.
 | Reason | Exceptions should not stay open indefinitely. |
 | Affected requirements | US-05 |
 | Impact | Validation on exception end date, tests, and UI. |
-| Decision | Proposed; target Iteration 3. |
-| Status | Proposed |
+| Decision | Implemented in Iteration 3; maximum duration is 14 days. |
+| Status | Implemented; UI limit tracked with the UI pass. |

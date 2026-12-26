@@ -23,6 +23,7 @@ the eligibility rule.
 | US-05 | #19 | `ApproveAsync_RejectsStudentApprover` | `980f202` | `4d9583a` | — | RED [50184036751](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/50184036751); GREEN [50959552199](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/50959552199) |
 | US-06 | #20 | `RecordAsync_AddsAuditEntry` | `69d3fb5` | `8f3e73c` | — | RED [51222976741](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/51222976741); GREEN [51359320589](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/51359320589) |
 | CR-01 | #36 | `SeedAsync_RestoresChemicalWasteRequirementForExistingData` | `edf18ae` | `ce6f240` | — | RED [51874839413](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/51874839413); GREEN [51876916081](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/51876916081) |
+| CR-02 | #37 | `ApproveAsync_RejectsExceptionLongerThanMaximum` | `82a75be` | `2c627c4` | — | RED [51879808198](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/51879808198); GREEN [51879978742](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/51879978742) |
 
 ## Notes
 
@@ -36,3 +37,4 @@ the eligibility rule.
 - US-05 GREEN adds `ExceptionApprovalService`, which checks the Coordinator role and rejects self-approval.
 - US-06 GREEN adds `AuditService`, which records an audit entry with the actor, action, entity, and details.
 - CR-01 GREEN makes the seeder idempotent and restores the chemistry waste requirement for existing databases at startup.
+- CR-02 GREEN enforces a 14-day maximum exception duration before approval.

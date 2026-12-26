@@ -6,6 +6,7 @@ namespace Business.Services;
 
 public class ExceptionApprovalService
 {
+    private const int MaxDurationDays = 14;
     private readonly IAccessExceptionRepository _exceptions;
 
     public ExceptionApprovalService(IAccessExceptionRepository exceptions)
@@ -30,6 +31,11 @@ public class ExceptionApprovalService
         if (exception.PersonId == approverPersonId)
         {
             throw new InvalidOperationException("A person cannot approve their own exception.");
+        }
+
+        if (exception.EndsOn.DayNumber - exception.StartsOn.DayNumber > MaxDurationDays)
+        {
+            throw new InvalidOperationException($"The exception duration must not exceed {MaxDurationDays} days.");
         }
 
         exception.Status = ExceptionStatus.Approved;
