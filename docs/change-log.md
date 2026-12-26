@@ -18,6 +18,12 @@ The baseline covers US-01 to US-06 as described in `requirements.md`.
 | 2026-12-18 | 30-day expiry list | #18 | #30 |
 | 2026-12-18 | Exception approval role checks | #19 | #31 |
 
+## Iteration 3
+
+| Date | Change | Issue | PR |
+|---|---|---|---|
+| 2026-12-23 | Audit recording service | #20 | #39 |
+
 ## CR-01 — Chemistry labs require Chemical Waste Management
 
 | Field | Value |

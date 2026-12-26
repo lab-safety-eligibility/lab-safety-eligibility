@@ -21,6 +21,7 @@ the eligibility rule.
 | US-02 | #16 | `GetRequirementsAsync_ReturnsRequiredTrainingTypes` | `4036ce4` | `8fee8ec` | — | RED [48158598789](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/48158598789); GREEN [48625689276](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/48625689276) |
 | US-04 | #18 | `ListExpiringSoonAsync_ReturnsRecordsInsideWindow` | `1b1afa3` | `5186984` | — | RED [50159524554](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/50159524554); GREEN [50159980164](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/50159980164) |
 | US-05 | #19 | `ApproveAsync_RejectsStudentApprover` | `980f202` | `4d9583a` | — | RED [50184036751](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/50184036751); GREEN [50959552199](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/50959552199) |
+| US-06 | #20 | `RecordAsync_AddsAuditEntry` | `69d3fb5` | `8f3e73c` | — | RED [51222976741](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/51222976741); GREEN [51359320589](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/51359320589) |
 
 ## Notes
 
@@ -32,3 +33,4 @@ the eligibility rule.
 - US-02 GREEN adds `ILabCategoryRepository` and `LabCategoryService` so category requirements can be loaded with their training types.
 - US-04 GREEN adds `TrainingExpiryService`, which filters the person's records to the inclusive 30-day window and excludes expired records.
 - US-05 GREEN adds `ExceptionApprovalService`, which checks the Coordinator role and rejects self-approval.
+- US-06 GREEN adds `AuditService`, which records an audit entry with the actor, action, entity, and details.
