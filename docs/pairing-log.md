@@ -8,6 +8,7 @@
 | 2026-12-18 | Beşir + Esat | #18 | The 30-day window is a service filter; include the boundary and exclude expired records. |
 | 2026-12-18 | Alihan + Hakan | #19 | Role checks belong in the approval service; self-approval is a separate rule. |
 | 2026-12-23 | Alihan + Esat | #20 | Audit recording is a thin service over the repository; keep the entry shape explicit. |
+| 2026-12-26 | Beşir + Hakan | #36 | The seeder must be idempotent for existing databases; restore the chemistry waste requirement on startup. |
 
 ## Notes
 
