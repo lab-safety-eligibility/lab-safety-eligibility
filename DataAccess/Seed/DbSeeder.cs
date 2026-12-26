@@ -10,6 +10,7 @@ public static class DbSeeder
     {
         if (await db.TrainingTypes.AnyAsync(cancellationToken))
         {
+            await EnsureChemistryWasteRequirementAsync(db, cancellationToken);
             return;
         }
 
@@ -110,6 +111,34 @@ public static class DbSeeder
             EntityType = "Database",
             EntityId = "initial",
             Details = "Initial synthetic training and lab data."
+        });
+
+        await db.SaveChangesAsync(cancellationToken);
+    }
+
+    private static async Task EnsureChemistryWasteRequirementAsync(LabSafetyDbContext db, CancellationToken cancellationToken)
+    {
+        var chemistry = await db.LabCategories
+            .Include(x => x.RequiredTrainings)
+            .FirstOrDefaultAsync(x => x.Name == "Chemistry Labs", cancellationToken);
+
+        var chemicalWaste = await db.TrainingTypes
+            .FirstOrDefaultAsync(x => x.Name == "Chemical Waste Management", cancellationToken);
+
+        if (chemistry is null || chemicalWaste is null)
+        {
+            return;
+        }
+
+        if (chemistry.RequiredTrainings.Any(x => x.TrainingTypeId == chemicalWaste.Id))
+        {
+            return;
+        }
+
+        db.LabCategoryTrainingRequirements.Add(new LabCategoryTrainingRequirement
+        {
+            LabCategoryId = chemistry.Id,
+            TrainingTypeId = chemicalWaste.Id
         });
 
         await db.SaveChangesAsync(cancellationToken);
