@@ -48,7 +48,14 @@
     <a class="btn btn-sm btn-outline-primary" asp-controller="Audit" asp-action="Index">Open audit</a>
 </div>
 
-<table class="table table-sm table-striped align-middle">
+@if (Model.RecentAudit.Count == 0)
+{
+    <p class="text-muted">No audit entries yet.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-sm table-striped align-middle">
     <thead>
         <tr>
             <th scope="col">When</th>
@@ -70,4 +77,6 @@
             </tr>
         }
     </tbody>
-</table>
+        </table>
+    </div>
+}
