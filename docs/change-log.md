@@ -25,6 +25,7 @@ The baseline covers US-01 to US-06 as described in `requirements.md`.
 | 2026-12-23 | Audit recording service | #20 | #39 |
 | 2026-12-26 | Chemistry waste upgrade | #36 | #40 |
 | 2026-12-26 | Maximum exception duration | #37 | #41 |
+| 2026-12-26 | Record search and pagination | #34 | #42 |
 
 ## CR-01 — Chemistry labs require Chemical Waste Management
 
@@ -36,7 +37,7 @@ The baseline covers US-01 to US-06 as described in `requirements.md`.
 | Affected requirements | US-02, US-03 |
 | Impact | New required training for chemistry categories, seed data, tests, and UI labels. |
 | Decision | Implemented in Iteration 3; the seeder upgrade is idempotent at startup and needs no schema change. |
-| Status | Implemented; UI labels tracked with the UI pass. |
+| Status | Implemented. |
 
 ## CR-02 — Maximum exception duration
 
@@ -48,4 +49,4 @@ The baseline covers US-01 to US-06 as described in `requirements.md`.
 | Affected requirements | US-05 |
 | Impact | Validation on exception end date, tests, and UI. |
 | Decision | Implemented in Iteration 3; maximum duration is 14 days. |
-| Status | Implemented; UI limit tracked with the UI pass. |
+| Status | Implemented. |
