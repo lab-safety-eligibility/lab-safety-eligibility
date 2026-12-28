@@ -3,7 +3,7 @@
 ## Issues
 
 - US-01 #15, US-02 #16, US-03 #17, US-04 #18, US-05 #19, US-06 #20
-- US-07 #34, US-08 #35
+- US-07 #34, US-08 #35, US-09 #47
 - CR-01 #36, CR-02 #37
 - Iteration 2 retro #32, Iteration 3 planning #33, daily log #38
 
@@ -20,12 +20,17 @@
 - US-08: #43
 - CR-01/CR-02 policy notes: #44
 - US-07/US-08 UI pages: #45
+- Final report and evidence: #46
+- US-09 dashboard: #48
+- Quality gates: #49
+- UI polish and accessibility: #50
 
 ## Releases
 
 - v0.1: https://github.com/lab-safety-eligibility/lab-safety-eligibility/releases/tag/v0.1
 - v0.2: https://github.com/lab-safety-eligibility/lab-safety-eligibility/releases/tag/v0.2
 - v0.3: https://github.com/lab-safety-eligibility/lab-safety-eligibility/releases/tag/v0.3
+- v1.0: https://github.com/lab-safety-eligibility/lab-safety-eligibility/releases/tag/v1.0
 
 ## TDD and deployment
 
