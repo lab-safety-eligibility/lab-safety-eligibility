@@ -14,6 +14,7 @@
 | 2026-12-28 | Alihan + Esat | #35 | CSV export needs a header, one row per entry, and escaping for commas and quotes. |
 | 2026-12-28 | Alihan + Esat | #34/#35 | Keep the UI thin; the query and export services carry the logic. |
 | 2026-12-28 | Esat + Hakan | #47 | Keep the dashboard read-only and use direct queries for the counts. |
+| 2026-12-28 | Hakan + Beşir | QG-04 | Formatting and vulnerable-package checks are cheap enough to run on every PR. |
 
 ## Notes
 
