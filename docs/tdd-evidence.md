@@ -25,6 +25,7 @@ the eligibility rule.
 | CR-01 | #36 | `SeedAsync_RestoresChemicalWasteRequirementForExistingData` | `edf18ae` | `ce6f240` | — | RED [51874839413](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/51874839413); GREEN [51876916081](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/51876916081) |
 | CR-02 | #37 | `ApproveAsync_RejectsExceptionLongerThanMaximum` | `82a75be` | `2c627c4` | — | RED [51879808198](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/51879808198); GREEN [51879978742](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/51879978742) |
 | US-07 | #34 | `SearchAsync_FiltersByTrainingTypeAndPaginates` | `35afed3` | `e89f858` | — | RED [51880433520](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/51880433520); GREEN [51881296590](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/51881296590) |
+| US-08 | #35 | `ToCsv_IncludesHeaderAndRows` | `f1b93a0` | `65ac821` | — | RED [51881761279](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/51881761279); GREEN [52325035910](https://github.com/lab-safety-eligibility/lab-safety-eligibility/actions/runs/52325035910) |
 
 ## Notes
 
@@ -40,3 +41,4 @@ the eligibility rule.
 - CR-01 GREEN makes the seeder idempotent and restores the chemistry waste requirement for existing databases at startup.
 - CR-02 GREEN enforces a 14-day maximum exception duration before approval.
 - US-07 GREEN adds `TrainingRecordQueryService` and `PagedResult<T>` for filtered, paginated record queries.
+- US-08 GREEN adds `AuditExportService`, which writes a CSV header and escapes commas and quotes.

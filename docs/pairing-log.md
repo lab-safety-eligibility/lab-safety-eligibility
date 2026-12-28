@@ -11,6 +11,7 @@
 | 2026-12-26 | Beşir + Hakan | #36 | The seeder must be idempotent for existing databases; restore the chemistry waste requirement on startup. |
 | 2026-12-26 | Alihan + Esat | #37 | A 14-day maximum keeps exceptions time-limited; validate before changing status. |
 | 2026-12-26 | Beşir + Hakan | #34 | Keep filtering and pagination in a query service; return a paged result with the total count. |
+| 2026-12-28 | Alihan + Esat | #35 | CSV export needs a header, one row per entry, and escaping for commas and quotes. |
 
 ## Notes
 

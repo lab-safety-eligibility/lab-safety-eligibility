@@ -26,6 +26,7 @@ The baseline covers US-01 to US-06 as described in `requirements.md`.
 | 2026-12-26 | Chemistry waste upgrade | #36 | #40 |
 | 2026-12-26 | Maximum exception duration | #37 | #41 |
 | 2026-12-26 | Record search and pagination | #34 | #42 |
+| 2026-12-28 | Audit CSV export | #35 | #43 |
 
 ## CR-01 — Chemistry labs require Chemical Waste Management
 
