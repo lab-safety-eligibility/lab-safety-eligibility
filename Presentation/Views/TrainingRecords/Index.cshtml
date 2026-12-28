@@ -1,0 +1,69 @@
+@model TrainingRecordsViewModel
+@{
+    ViewData["Title"] = "Training Records";
+    var pageCount = Math.Max(1, (int)Math.Ceiling(Model.Records.TotalCount / (double)Model.Records.PageSize));
+}
+
+<h1 class="h3">Training records</h1>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <label class="form-label" for="personId">Person</label>
+        <select class="form-select" id="personId" name="personId">
+            @foreach (var person in Model.Persons)
+            {
+                <option value="@person.Id" selected="@(Model.PersonId == person.Id ? "selected" : null)">@person.FullName</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label" for="trainingTypeId">Training type</label>
+        <select class="form-select" id="trainingTypeId" name="trainingTypeId">
+            <option value="">All</option>
+            @foreach (var type in Model.TrainingTypes)
+            {
+                <option value="@type.Id" selected="@(Model.TrainingTypeId == type.Id ? "selected" : null)">@type.Name</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-4 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary">Filter</button>
+    </div>
+</form>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th scope="col">Training</th>
+            <th scope="col">Completed</th>
+            <th scope="col">Expires</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var record in Model.Records.Items)
+        {
+            <tr>
+                <td>@record.TrainingType.Name</td>
+                <td>@record.CompletedOn.ToString("yyyy-MM-dd")</td>
+                <td>@record.ExpiresOn.ToString("yyyy-MM-dd")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p class="text-muted">@Model.Records.TotalCount record(s)</p>
+
+<nav aria-label="Training records pages">
+    <ul class="pagination">
+        @for (var pageNumber = 1; pageNumber <= pageCount; pageNumber++)
+        {
+            <li class="page-item @(pageNumber == Model.Records.Page ? "active" : "")">
+                <a class="page-link"
+                   asp-action="Index"
+                   asp-route-personId="@Model.PersonId"
+                   asp-route-trainingTypeId="@Model.TrainingTypeId"
+                   asp-route-page="@pageNumber">@pageNumber</a>
+            </li>
+        }
+    </ul>
+</nav>
