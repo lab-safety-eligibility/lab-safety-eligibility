@@ -10,6 +10,7 @@
 | 2026-12-23 | Alihan + Esat | #20 | Audit recording is a thin service over the repository; keep the entry shape explicit. |
 | 2026-12-26 | Beşir + Hakan | #36 | The seeder must be idempotent for existing databases; restore the chemistry waste requirement on startup. |
 | 2026-12-26 | Alihan + Esat | #37 | A 14-day maximum keeps exceptions time-limited; validate before changing status. |
+| 2026-12-26 | Beşir + Hakan | #34 | Keep filtering and pagination in a query service; return a paged result with the total count. |
 
 ## Notes
 
