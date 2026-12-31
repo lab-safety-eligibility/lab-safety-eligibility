@@ -170,6 +170,28 @@ public class SmokeTests : IAsyncLifetime
             var page = await _client.GetAsync(path);
             Assert.Equal(HttpStatusCode.OK, page.StatusCode);
         }
+
+        using var scope = _factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<LabSafetyDbContext>();
+        var person = await db.Persons.FirstAsync();
+        var lab = await db.Labs.FirstAsync();
+        var details = await _client.GetAsync($"/Persons/Details/{person.Id}");
+        var pass = await _client.GetAsync(
+            $"/Eligibility/Pass?personId={person.Id}&labId={lab.Id}&date=2026-12-31");
+
+        Assert.Equal(HttpStatusCode.OK, details.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, pass.StatusCode);
+    }
+
+    [Fact]
+    public async Task DashboardShowsComplianceAndRecentChecks()
+    {
+        var response = await _client.GetAsync("/");
+        var html = await response.Content.ReadAsStringAsync();
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Contains("Compliance snapshot", html);
+        Assert.Contains("Recent eligibility checks", html);
     }
 
     [Fact]
