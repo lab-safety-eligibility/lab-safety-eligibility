@@ -13,6 +13,7 @@ Date: 31 December 2026
 
 ## v1.5 desktop theme
 
-- Early-2000s Windows desktop styling with a blue title bar, beige chrome, menu bar, status bar, taskbar, Start button, and clock.
+- Early-2000s Windows desktop styling with a blue title bar, beige chrome, menu bar, and status bar.
+- v1.6 removes the Windows flag, Start button, taskbar, and window-control glyphs and makes the window fill the viewport.
 - Beveled buttons, inset form controls, Explorer-style tables, and green progress bars.
 - Responsive and print fallbacks keep the app usable and printable.
