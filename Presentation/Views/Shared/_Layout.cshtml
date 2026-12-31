@@ -9,86 +9,118 @@
     <link rel="stylesheet" href="~/Presentation.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <a class="visually-hidden-focusable" href="#main">Skip to content</a>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
-                    <span class="brand-mark" aria-hidden="true">LS</span>
-                    <span>Lab Safety Eligibility</span>
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Dashboard</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Eligibility" asp-action="Index">Eligibility</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="TrainingRecords" asp-action="Index">Training Records</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Exceptions" asp-action="Index">Exceptions</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Audit" asp-action="Index">Audit</a>
-                        </li>
-                        @if (User.IsInRole("Coordinator") || User.IsInRole("Technician"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Reports" asp-action="Index">Reports</a>
-                            </li>
-                        }
-                        @if (User.Identity?.IsAuthenticated == true)
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Notifications" asp-action="Index">Notifications</a>
-                            </li>
-                        }
-                        @if (User.IsInRole("Coordinator"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Manage" asp-action="Index">Manage</a>
-                            </li>
-                        }
-                        @if (User.Identity?.IsAuthenticated == true)
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Profile">@User.Identity.Name</a>
-                            </li>
-                            <li class="nav-item">
-                                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
-                                    <button type="submit" class="nav-link btn btn-link text-dark">Sign out</button>
-                                </form>
-                            </li>
-                        }
-                        else
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Login">Sign in</a>
-                            </li>
-                        }
-                    </ul>
+    <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
+
+    <div class="desktop">
+        <div class="window-frame">
+            <header>
+                <div class="window-titlebar">
+                    <div class="window-title">
+                        <span class="brand-mark" aria-hidden="true">LS</span>
+                        <span>Lab Safety Eligibility</span>
+                        <span class="window-subtitle">@ViewData["Title"]</span>
+                    </div>
+                    <div class="window-controls" aria-hidden="true">
+                        <span class="window-control">_</span>
+                        <span class="window-control">&#9633;</span>
+                        <span class="window-control window-control--close">&times;</span>
+                    </div>
                 </div>
+
+                <nav class="navbar navbar-expand-lg window-menubar">
+                    <div class="container-fluid">
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="mainNav">
+                            <ul class="navbar-nav flex-grow-1">
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Home" asp-action="Index">Dashboard</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Eligibility" asp-action="Index">Eligibility</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="TrainingRecords" asp-action="Index">Training Records</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Exceptions" asp-action="Index">Exceptions</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Audit" asp-action="Index">Audit</a>
+                                </li>
+                                @if (User.IsInRole("Coordinator") || User.IsInRole("Technician"))
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link" asp-controller="Reports" asp-action="Index">Reports</a>
+                                    </li>
+                                }
+                                @if (User.Identity?.IsAuthenticated == true)
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link" asp-controller="Notifications" asp-action="Index">Notifications</a>
+                                    </li>
+                                }
+                                @if (User.IsInRole("Coordinator"))
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link" asp-controller="Manage" asp-action="Index">Manage</a>
+                                    </li>
+                                }
+                            </ul>
+                            <ul class="navbar-nav">
+                                @if (User.Identity?.IsAuthenticated == true)
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link" asp-controller="Account" asp-action="Profile">@User.Identity.Name</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                            <button type="submit" class="nav-link btn btn-link">Sign out</button>
+                                        </form>
+                                    </li>
+                                }
+                                else
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link" asp-controller="Account" asp-action="Login">Sign in</a>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+
+            <main id="main" role="main" class="window-content">
+                @RenderBody()
+            </main>
+
+            <footer class="window-statusbar">
+                <span>Ready</span>
+                <span class="window-statusbar-right">Lab Safety Eligibility &middot; training and access checks</span>
+            </footer>
+        </div>
+
+        <div class="taskbar" role="contentinfo">
+            <a class="start-button" asp-controller="Home" asp-action="Index">
+                <span class="start-flag" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i>
+                </span>
+                <span>Start</span>
+            </a>
+            <div class="taskbar-tabs">
+                <a class="taskbar-tab taskbar-tab--active" asp-controller="Home" asp-action="Index">Lab Safety Eligibility</a>
+                <a class="taskbar-tab" asp-controller="Eligibility" asp-action="Index">Eligibility</a>
+                <a class="taskbar-tab" asp-controller="TrainingRecords" asp-action="Index">Training Records</a>
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main id="main" role="main" class="pb-3">
-            @RenderBody()
-        </main>
+            <div class="taskbar-tray">
+                <span id="taskbar-clock">--:--</span>
+            </div>
+        </div>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            Lab Safety Eligibility &middot; training and access checks for shared laboratories
-        </div>
-    </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

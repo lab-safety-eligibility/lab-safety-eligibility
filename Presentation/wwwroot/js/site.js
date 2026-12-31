@@ -1,4 +1,17 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+document.addEventListener("DOMContentLoaded", function () {
+    const clock = document.getElementById("taskbar-clock");
 
-// Write your JavaScript code.
+    if (!clock) {
+        return;
+    }
+
+    const render = () => {
+        clock.textContent = new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+    };
+
+    render();
+    window.setInterval(render, 30000);
+});
