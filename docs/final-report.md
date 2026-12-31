@@ -47,10 +47,10 @@ The eligibility rule is pure and reusable. Services compose repositories, and th
 - CodeQL passes; it caught the API CSRF gap, which was fixed with anti-forgery validation.
 - The container scan and SPDX SBOM workflow is in place and the security workflow passes.
 - Dependency review is blocked because the repository dependency graph is off and the available token cannot change security settings; the vulnerable-package scan is the fallback.
-- The 1,000-record eligibility baseline runs under 100 ms. The 50-concurrent load check measured p95 23.4 ms.
+- The 1,000-record eligibility baseline runs under 100 ms. The v1.3 50-concurrent load check measured p95 83.5 ms; v1.2 measured 23.4 ms.
 - The PostgreSQL backup restored to a scratch database with matching counts: 4 persons, 8 records, and 1 audit entry.
 - Accessibility marker checks passed for language, skip link, viewport, navigation label, form labels, pagination state, and table headers.
-- Main reached 138 commits; the 120-commit target is met.
+- Main reached 145 commits; the 120-commit target is met.
 - Known gaps: a full browser E2E suite, a formal screen-reader and contrast audit, the dependency graph, and manual token rotation.
 
 ## Deployment

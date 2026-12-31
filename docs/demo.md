@@ -11,5 +11,5 @@
 9. Open `/swagger` and run the eligibility API.
 10. Open `/health` and show the healthy response.
 11. Mention the release tags v0.1 through v1.3, the public GHCR image, and the Cloudflare hostname.
-12. Close with the quality evidence: 43 tests, 92.2% Business coverage, 95.4% DataAccess coverage, p95 23.4 ms load, and the backup/restore check.
+12. Close with the quality evidence: 43 tests, 92.2% Business coverage, 95.4% DataAccess coverage, p95 83.5 ms load, and the backup/restore check.
 13. State the known gaps: browser E2E, formal screen-reader audit, dependency graph, and manual token rotation.
