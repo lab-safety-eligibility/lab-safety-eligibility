@@ -20,6 +20,12 @@ Date: 31 December 2026
 - Expiring-training and pending-exception notifications with read state.
 - Coordinator and Technician access to reports.
 
+## API and import
+
+- Eligibility API and Coordinator exception decision endpoints.
+- CSV training-record import with row-level validation errors.
+- Swagger is available at `/swagger`.
+
 ## Management
 
 - People and roles: create, edit, and delete people; assign Coordinator, Technician, Researcher, or Student.
