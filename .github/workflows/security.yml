@@ -20,14 +20,11 @@ jobs:
       - name: Build image
         run: docker build -f Presentation/Dockerfile -t lab-safety-eligibility:security .
 
+      - name: Install Trivy
+        run: curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
+
       - name: Trivy image scan
-        uses: aquasecurity/trivy-action@v0.28.0
-        with:
-          image-ref: lab-safety-eligibility:security
-          format: sarif
-          output: trivy-results.sarif
-          severity: HIGH,CRITICAL
-          exit-code: "0"
+        run: trivy image --format sarif --output trivy-results.sarif --severity HIGH,CRITICAL --exit-code 0 lab-safety-eligibility:security
 
       - name: Upload Trivy SARIF
         uses: github/codeql-action/upload-sarif@v3
@@ -35,7 +32,10 @@ jobs:
           sarif_file: trivy-results.sarif
 
       - name: SBOM
-        uses: anchore/sbom-action@v0
+        run: trivy image --format spdx-json --output sbom.spdx.json lab-safety-eligibility:security
+
+      - name: Upload SBOM
+        uses: actions/upload-artifact@v4
         with:
-          image: lab-safety-eligibility:security
-          artifact-name: lab-safety-eligibility-sbom
+          name: lab-safety-eligibility-sbom
+          path: sbom.spdx.json
