@@ -1,0 +1,60 @@
+@model ExceptionRequestViewModel
+@{
+    ViewData["Title"] = "Request exception";
+}
+
+<h1 class="h3">Request exception</h1>
+<p class="text-muted">An exception can cover up to 14 days and must be approved by the Coordinator.</p>
+
+<div class="row">
+    <div class="col-md-7">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="PersonId" class="form-label">Person</label>
+                <select asp-for="PersonId" class="form-select">
+                    <option value="">Select a person</option>
+                    @foreach (var person in Model.Persons)
+                    {
+                        <option value="@person.Id">@person.FullName</option>
+                    }
+                </select>
+                <span asp-validation-for="PersonId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="LabCategoryId" class="form-label">Lab category</label>
+                <select asp-for="LabCategoryId" class="form-select">
+                    <option value="">Select a category</option>
+                    @foreach (var category in Model.LabCategories)
+                    {
+                        <option value="@category.Id">@category.Name</option>
+                    }
+                </select>
+                <span asp-validation-for="LabCategoryId" class="text-danger"></span>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="StartsOn" class="form-label"></label>
+                    <input asp-for="StartsOn" class="form-control" type="date" />
+                    <span asp-validation-for="StartsOn" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="EndsOn" class="form-label"></label>
+                    <input asp-for="EndsOn" class="form-control" type="date" />
+                    <span asp-validation-for="EndsOn" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Reason" class="form-label"></label>
+                <textarea asp-for="Reason" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Reason" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit request</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

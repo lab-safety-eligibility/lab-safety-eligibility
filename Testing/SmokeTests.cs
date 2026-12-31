@@ -72,6 +72,29 @@ public class SmokeTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task EligibilityPageShowsTheCheckForm()
+    {
+        var response = await _client.GetAsync("/Eligibility");
+        var html = await response.Content.ReadAsStringAsync();
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Contains("name=\"personId\"", html);
+        Assert.Contains("name=\"labId\"", html);
+        Assert.Contains("name=\"checkDate\"", html);
+    }
+
+    [Fact]
+    public async Task ExceptionsRequireSignIn()
+    {
+        var list = await _client.GetAsync("/Exceptions");
+        var create = await _client.GetAsync("/Exceptions/Create");
+
+        Assert.Equal(HttpStatusCode.Redirect, list.StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect, create.StatusCode);
+        Assert.Contains("/Account/Login", list.Headers.Location?.OriginalString);
+    }
+
+    [Fact]
     public async Task AuditExportRequiresSignIn()
     {
         var response = await _client.GetAsync("/Audit/Export");

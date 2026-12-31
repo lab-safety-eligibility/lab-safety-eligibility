@@ -1,26 +1,91 @@
+@model EligibilityViewModel
 @{
     ViewData["Title"] = "Eligibility";
 }
 
 <h1 class="h3">Eligibility check</h1>
-<p class="text-muted">
-    This page will host the person and lab selection form. The eligibility rule and the policy
-    notes below are in place.
-</p>
+<p class="text-muted">Select a person, a lab, and a check date. The result uses the required trainings for the lab category.</p>
 
-<div class="card">
+<div class="card mb-4">
     <div class="card-body">
-        <h5 class="card-title">Rule</h5>
-        <p class="card-text mb-0">
-            A person is eligible for a lab category only when all required trainings are valid on the
-            check date. Expired or missing trainings block access.
-        </p>
+        <form method="post" class="row g-3">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="col-md-4">
+                <label class="form-label" for="personId">Person</label>
+                <select class="form-select" id="personId" name="personId" required>
+                    <option value="">Select a person</option>
+                    @foreach (var person in Model.Persons)
+                    {
+                        <option value="@person.Id" selected="@(Model.PersonId == person.Id ? "selected" : null)">@person.FullName</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="labId">Lab</label>
+                <select class="form-select" id="labId" name="labId" required>
+                    <option value="">Select a lab</option>
+                    @foreach (var lab in Model.Labs)
+                    {
+                        <option value="@lab.Id" selected="@(Model.LabId == lab.Id ? "selected" : null)">@lab.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="checkDate">Check date</label>
+                <input class="form-control" id="checkDate" name="checkDate" type="date" value="@Model.CheckDate.ToString("yyyy-MM-dd")" required />
+            </div>
+            <div class="col-md-1 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary">Check</button>
+            </div>
+        </form>
     </div>
 </div>
 
-<div class="card mt-3">
+@if (Model.Result is not null)
+{
+    <div class="alert @(Model.Result.IsEligible ? "alert-success" : "alert-warning")" role="status">
+        <h2 class="h5 mb-1">@Model.PersonName at @Model.LabName</h2>
+        <p class="mb-0">
+            @(Model.Result.IsEligible
+                ? "Eligible on the selected date."
+                : "Not eligible on the selected date.")
+        </p>
+    </div>
+
+    @if (Model.MissingTrainingNames.Count > 0)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <h3 class="h6">Missing trainings</h3>
+                <ul class="mb-0">
+                    @foreach (var name in Model.MissingTrainingNames)
+                    {
+                        <li>@name</li>
+                    }
+                </ul>
+            </div>
+        </div>
+    }
+
+    @if (Model.ExpiredTrainingNames.Count > 0)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <h3 class="h6">Expired trainings</h3>
+                <ul class="mb-0">
+                    @foreach (var name in Model.ExpiredTrainingNames)
+                    {
+                        <li>@name</li>
+                    }
+                </ul>
+            </div>
+        </div>
+    }
+}
+
+<div class="card">
     <div class="card-body">
-        <h5 class="card-title">Policy notes</h5>
+        <h2 class="h6">Policy notes</h2>
         <ul class="mb-0">
             <li>Chemistry labs require the Chemical Waste Management training.</li>
             <li>Exceptions are limited to 14 days.</li>
