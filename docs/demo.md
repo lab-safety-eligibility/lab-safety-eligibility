@@ -1,16 +1,16 @@
 # Demo script
 
-1. Open the home page and point out the dashboard counts and recent audit activity.
-2. Open **Eligibility**; select a person, a lab, and a date, and show the eligible or not eligible result with missing or expired trainings.
-3. Open **Training Records**; switch person, filter by training type, paginate, show the status badges, and open the CSV import page while signed in.
-4. Sign in with a seeded Coordinator account; open **Profile** and show the role claim.
-5. Open a person profile; show the training status, exceptions, lab eligibility, and the printable pass.
-6. Open **Exceptions**; create a short request and approve or reject it as the Coordinator.
-7. Open **Reports**; show compliance by category and download the CSV.
-8. Open **Notifications**; show the pending exception and mark it read.
-9. Open **Manage**; show people and roles, training types, lab categories, and labs.
-10. Open `/swagger` and run the eligibility API.
-11. Open `/health` and show the healthy response.
-12. Mention the release tags v0.1 through v1.4.1, the public GHCR image, and the Cloudflare hostname.
-13. Close with the quality evidence: 44 tests, 92.2% Business coverage, 95.4% DataAccess coverage, p95 106.1 ms load, and the backup/restore check.
-14. State the known gaps: browser E2E, formal screen-reader audit, dependency graph, and manual token rotation.
+Target: 15 minutes, followed by individual defense. The detailed defense prompts are in `docs/defense.md`.
+
+1. **Problem and scope (1 min).** Show the dashboard and state the client need: lab access depends on valid safety training, exceptions need Coordinator approval, and decisions need an audit trail.
+2. **Eligibility (2 min).** Open **Eligibility**, select a person and lab, run the check, and show the eligible/not eligible result with missing or expired trainings.
+3. **Profile and pass (2 min).** Sign in as the seeded Coordinator, open a person profile, show training status, exceptions, lab eligibility, and print the pass with its verification code.
+4. **Exceptions (2 min).** Create a short request, approve or reject it as the Coordinator, and show the 14-day and self-decision rules.
+5. **Records and import (1 min).** Show filters, pagination, status badges, and the CSV import page.
+6. **Reports and notifications (1 min).** Show category compliance and CSV export; show the pending-exception notification and mark it read.
+7. **Management and API (1 min).** Show people/roles, training types, categories, labs, and `/swagger`.
+8. **TDD and quality (2 min).** Show one RED/GREEN cycle in `docs/tdd-evidence.md`, the 44-test suite, 92.2% Business coverage, 95.4% DataAccess coverage, and the fault-injection result.
+9. **CI and delivery (2 min).** Show the failed CodeQL check and corrective commit, the v1.6 release, health check, and rollback evidence.
+10. **Close (1 min).** State limitations honestly: browser E2E, formal screen-reader/contrast audit, dependency graph, and manual token rotation.
+
+Useful links: `docs/final-report.md`, `docs/evidence-index.md`, `docs/defense.md`, and https://labeligibility.hakandavdav.dev/.
