@@ -27,6 +27,7 @@ public class ExceptionsApiController : ControllerBase
     }
 
     [HttpPost("{id:guid}/approve")]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Approve(Guid id, CancellationToken cancellationToken)
     {
         var personId = CurrentPersonId();
@@ -53,6 +54,7 @@ public class ExceptionsApiController : ControllerBase
     }
 
     [HttpPost("{id:guid}/reject")]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Reject(Guid id, CancellationToken cancellationToken)
     {
         var personId = CurrentPersonId();

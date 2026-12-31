@@ -10,8 +10,8 @@ Returns the eligibility result, missing training type ids, and expired training 
 
 ## Exception decisions
 
-- `POST /api/exceptions/{id}/approve` requires a Coordinator cookie.
-- `POST /api/exceptions/{id}/reject` requires a Coordinator cookie.
+- `POST /api/exceptions/{id}/approve` requires a Coordinator cookie and an anti-forgery token.
+- `POST /api/exceptions/{id}/reject` requires a Coordinator cookie and an anti-forgery token.
 - The API reuses the same duration and self-decision rules as the MVC screens.
 
 ## CSV import
