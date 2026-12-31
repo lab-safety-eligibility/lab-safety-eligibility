@@ -11,6 +11,6 @@
 9. Open **Manage**; show people and roles, training types, lab categories, and labs.
 10. Open `/swagger` and run the eligibility API.
 11. Open `/health` and show the healthy response.
-12. Mention the release tags v0.1 through v1.4, the public GHCR image, and the Cloudflare hostname.
-13. Close with the quality evidence: 44 tests, 92.2% Business coverage, 95.4% DataAccess coverage, p95 83.5 ms load, and the backup/restore check.
+12. Mention the release tags v0.1 through v1.4.1, the public GHCR image, and the Cloudflare hostname.
+13. Close with the quality evidence: 44 tests, 92.2% Business coverage, 95.4% DataAccess coverage, p95 106.1 ms load, and the backup/restore check.
 14. State the known gaps: browser E2E, formal screen-reader audit, dependency graph, and manual token rotation.
