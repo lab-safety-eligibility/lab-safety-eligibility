@@ -16,3 +16,4 @@ Date: 31 December 2026
 - `EligibilityCheck` audit entries for checks and printed passes.
 - Dashboard compliance bars and recent eligibility checks.
 - Valid, expiring, and expired badges in the training records table.
+- Visual refresh with a branded navigation, dashboard hero, coloured stat cards, and consistent cards, tables, and forms.

@@ -190,6 +190,8 @@ public class SmokeTests : IAsyncLifetime
         var html = await response.Content.ReadAsStringAsync();
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Contains("brand-mark", html);
+        Assert.Contains("Training and access status", html);
         Assert.Contains("Compliance snapshot", html);
         Assert.Contains("Recent eligibility checks", html);
     }

@@ -3,41 +3,47 @@
     ViewData["Title"] = "Dashboard";
 }
 
-<div class="py-4">
-    <h1 class="display-6">Lab Safety Eligibility</h1>
-    <p class="lead mb-0">Current training, exception, and audit status at a glance.</p>
-</div>
+<section class="hero">
+    <p class="eyebrow">Laboratory access control</p>
+    <h1 class="display-6 fw-bold">Training and access status, without the spreadsheet.</h1>
+    <p class="lead">Check eligibility, keep training records current, and review exceptions and audit activity in one place.</p>
+    <div class="hero-actions d-flex flex-wrap gap-2 mt-4">
+        <a class="btn btn-light" asp-controller="Eligibility" asp-action="Index">Check eligibility</a>
+        <a class="btn btn-outline-light" asp-controller="Exceptions" asp-action="Index">Review exceptions</a>
+        <a class="btn btn-outline-light" asp-controller="Reports" asp-action="Index">Open report</a>
+    </div>
+</section>
 
 <div class="row g-3 mb-4">
     <div class="col-md-3">
-        <div class="card h-100">
+        <div class="card stat-card h-100">
             <div class="card-body">
-                <h6 class="text-muted">Persons</h6>
-                <p class="display-6 mb-0">@Model.PersonCount</p>
+                <p class="stat-label">People</p>
+                <p class="stat-value">@Model.PersonCount</p>
             </div>
         </div>
     </div>
     <div class="col-md-3">
-        <div class="card h-100">
+        <div class="card stat-card stat-card--accent h-100">
             <div class="card-body">
-                <h6 class="text-muted">Labs</h6>
-                <p class="display-6 mb-0">@Model.LabCount</p>
+                <p class="stat-label">Labs</p>
+                <p class="stat-value">@Model.LabCount</p>
             </div>
         </div>
     </div>
     <div class="col-md-3">
-        <div class="card h-100">
+        <div class="card stat-card stat-card--warning h-100">
             <div class="card-body">
-                <h6 class="text-muted">Expiring in 30 days</h6>
-                <p class="display-6 mb-0">@Model.ExpiringSoonCount</p>
+                <p class="stat-label">Expiring in 30 days</p>
+                <p class="stat-value">@Model.ExpiringSoonCount</p>
             </div>
         </div>
     </div>
     <div class="col-md-3">
-        <div class="card h-100">
+        <div class="card stat-card stat-card--danger h-100">
             <div class="card-body">
-                <h6 class="text-muted">Pending exceptions</h6>
-                <p class="display-6 mb-0">@Model.PendingExceptionCount</p>
+                <p class="stat-label">Pending exceptions</p>
+                <p class="stat-value">@Model.PendingExceptionCount</p>
             </div>
         </div>
     </div>
