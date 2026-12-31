@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Manage";
+}
+
+<h1 class="h3">Manage</h1>
+<p class="text-muted">Reference data and role management for the lab safety records.</p>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">People and roles</h2>
+                <p class="text-muted">Create people, update emails, and assign Coordinator, Technician, Researcher, or Student roles.</p>
+                <a class="btn btn-outline-primary" asp-controller="Persons" asp-action="Index">Open people</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">Training types</h2>
+                <p class="text-muted">Maintain training names and validity periods.</p>
+                <a class="btn btn-outline-primary" asp-controller="TrainingTypes" asp-action="Index">Open training types</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">Lab categories</h2>
+                <p class="text-muted">Set the trainings required for each category.</p>
+                <a class="btn btn-outline-primary" asp-controller="LabCategories" asp-action="Index">Open categories</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">Labs</h2>
+                <p class="text-muted">Maintain labs and their categories.</p>
+                <a class="btn btn-outline-primary" asp-controller="Labs" asp-action="Index">Open labs</a>
+            </div>
+        </div>
+    </div>
+</div>
