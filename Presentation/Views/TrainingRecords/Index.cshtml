@@ -31,6 +31,13 @@
     </div>
 </form>
 
+@if (User.IsInRole("Coordinator") || User.IsInRole("Technician"))
+{
+    <div class="mb-3">
+        <a class="btn btn-outline-primary" asp-action="Import">Import CSV</a>
+    </div>
+}
+
 @if (!Model.Records.Items.Any())
 {
     <p class="text-muted">No records match the filter.</p>

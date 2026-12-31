@@ -37,6 +37,7 @@ builder.Services.AddScoped<TrainingExpiryService>();
 builder.Services.AddScoped<ExceptionApprovalService>();
 builder.Services.AddScoped<AuditService>();
 builder.Services.AddScoped<TrainingRecordQueryService>();
+builder.Services.AddScoped<TrainingRecordCsvImportService>();
 
 builder.Services.AddHealthChecks().AddDbContextCheck<LabSafetyDbContext>("database");
 builder.Services.AddEndpointsApiExplorer();
