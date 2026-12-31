@@ -28,6 +28,14 @@ The baseline covers US-01 to US-06 as described in `requirements.md`.
 | 2026-12-26 | Record search and pagination | #34 | #42 |
 | 2026-12-28 | Audit CSV export | #35 | #43 |
 
+## Final quality gates
+
+| Date | Change | Issue | PR |
+|---|---|---|---|
+| 2026-12-31 | Coverage, repository tests, smoke tests, sign-in, and security headers | #52, #53, #55 | #58 |
+| 2026-12-31 | CodeQL, container scan, SBOM, load, backup/restore, and accessibility evidence | #54, #56 | #59 |
+| 2026-12-31 | Final report and v1.2 release | #57 | #60 |
+
 ## CR-01 — Chemistry labs require Chemical Waste Management
 
 | Field | Value |
