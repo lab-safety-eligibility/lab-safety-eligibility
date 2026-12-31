@@ -2,7 +2,7 @@
 
 ## Project
 
-Lab Safety Eligibility is an ASP.NET Core MVC application for checking whether a person is eligible for a lab, tracking training expiry, approving time-limited exceptions, and reviewing the audit history.
+Lab Safety Eligibility is an ASP.NET Core MVC application for checking whether a person is eligible for a lab, tracking training expiry, approving time-limited exceptions, reviewing the audit history, reporting compliance, and managing the underlying reference data.
 
 ## Delivered scope
 
@@ -14,57 +14,68 @@ Lab Safety Eligibility is an ASP.NET Core MVC application for checking whether a
 - US-06: audit recording and audit history page.
 - US-07: training record search, filter, and pagination.
 - US-08: audit CSV export.
+- US-09: coordinator dashboard with counts and recent audit activity.
+- US-10: people and role management for Coordinators.
+- US-11: compliance report by lab category with CSV export.
+- US-12: expiring-training and pending-exception notifications with read state.
+- US-13: eligibility and exception decision API with Swagger.
+- US-14: training-record CSV import with row-level validation errors.
 - CR-01: chemistry waste requirement, with an idempotent upgrade for existing databases.
 - CR-02: 14-day maximum exception duration.
-- US-09: coordinator dashboard with counts and recent audit activity.
-- UI: eligibility, training records, audit, dashboard, account, and navigation pages.
+- UI: dashboard, eligibility form, training records, import, exceptions, audit, reports, notifications, management, account, and navigation pages.
 - Security: cookie sign-in, role checks, anti-forgery, CSP, HSTS, and security headers.
-- Quality: coverage gate, smoke and role tests, performance baseline, load check, backup/restore rehearsal, CodeQL, and accessibility markers.
-- CI/CD: build and test on pull requests; releases v0.1, v0.2, v0.3, v1.0, v1.1, and v1.2; public GHCR images; Docker and Cloudflare deployment.
+- Quality: coverage gate, smoke and role tests, performance baseline, load check, backup/restore rehearsal, CodeQL, Trivy scan, SBOM, and accessibility markers.
+- CI/CD: build and test on pull requests; releases v0.1 through v1.3; public GHCR images; Docker and Cloudflare deployment.
 
 ## Architecture
 
 - `Shared`: entities, enums, and repository interfaces.
-- `Business`: eligibility, category, expiry, exception, audit, query, and export services.
-- `DataAccess`: EF Core, PostgreSQL, repositories, migrations, and seeding.
-- `Presentation`: ASP.NET Core MVC controllers, Razor views, and cookie authentication.
+- `Business`: eligibility, category, expiry, exception, audit, query, export, and CSV import services.
+- `DataAccess`: EF Core, PostgreSQL, repositories, migrations, seeding, and notification read state.
+- `Presentation`: ASP.NET Core MVC controllers, Razor views, cookie authentication, and API controllers.
 - `Testing`: xUnit, Moq, Testcontainers PostgreSQL, WebApplicationFactory, and Coverlet.
 
 The eligibility rule is pure and reusable. Services compose repositories, and the chemistry upgrade is idempotent at startup.
 
 ## Quality
 
-- 34 automated tests, including repository and seeder tests on PostgreSQL 16 and WebApplicationFactory smoke tests.
-- Line coverage: Business 95.7%, DataAccess 99.6%; the CI gate requires 80% for both.
+- 43 automated tests, including PostgreSQL repository and seeder tests, WebApplicationFactory smoke tests, and CSV import tests.
+- Line coverage: Business 92.2%, DataAccess 95.4%; the CI gate requires 80% for both.
 - The required `ci / build-test` check runs on every pull request.
 - Branch protection requires one review and a green build before merge.
 - Formatting, vulnerable-package, coverage, and container build checks run in CI.
-- CodeQL passes. The container scan and SPDX SBOM workflow is in place.
+- CodeQL passes; it caught the API CSRF gap, which was fixed with anti-forgery validation.
+- The container scan and SPDX SBOM workflow is in place and the security workflow passes.
 - Dependency review is blocked because the repository dependency graph is off and the available token cannot change security settings; the vulnerable-package scan is the fallback.
-- The 1,000-record eligibility baseline runs under 100 ms. The 50-concurrent load check measured p95 24.8 ms.
+- The 1,000-record eligibility baseline runs under 100 ms. The 50-concurrent load check measured p95 23.4 ms.
 - The PostgreSQL backup restored to a scratch database with matching counts: 4 persons, 8 records, and 1 audit entry.
 - Accessibility marker checks passed for language, skip link, viewport, navigation label, form labels, pagination state, and table headers.
-- Known gaps: a full browser E2E suite, a formal screen-reader and contrast audit, the dependency graph, and the stretch US-10 to US-14 stories. The 120-commit target was not met; main had 99 commits before the final documentation merge.
+- Main reached 138 commits; the 120-commit target is met.
+- Known gaps: a full browser E2E suite, a formal screen-reader and contrast audit, the dependency graph, and manual token rotation.
 
 ## Deployment
 
-- The v1.2 image is the final release for this delivery.
+- The v1.3 image is the final release for this delivery.
 - The image is deployed through the Docker Compose stack and Cloudflare Tunnel.
+- The startup migration adds the notification read table.
 - `https://labeligibility.hakandavdav.dev/health` returns HTTP 200, and the main pages were checked after deployment.
-- The v1.1 image carried the dashboard, quality, and UI work while the final quality gates were being completed.
+- The v1.2 image carried the first round of quality gates; v1.3 adds the completed product UI and should-have/stretch scope.
 
-## Post-v1.0 improvements
+## Post-v1.2 improvements
 
-- US-09 dashboard merged (#48).
-- Formatting and vulnerable-package quality gates wired (#49).
-- Responsive tables, empty states, skip link, and pagination aria-current (#50).
-- Coverage, smoke, auth, and security gates merged (#58).
-- CodeQL, container scan, SBOM, load, backup, and accessibility evidence merged (#59).
-- Final report and v1.2 release notes (#60).
+- Eligibility check form with person, lab, and date selection.
+- Exception request, approval, and rejection screens.
+- People, role, training type, lab category, and lab management.
+- Compliance report and notifications.
+- Eligibility and exception API with Swagger.
+- Training-record CSV import with row-level errors.
+- Anti-forgery validation on the exception API.
+- Final v1.3 report and release notes.
 
 ## What we learned
 
 - Small TDD steps and reviews outside the author pair kept the code stable.
 - Scope growth needs a must-have/stretch split; the final week was compressed.
 - Starting the UI and quality gates earlier would have reduced the pressure at the end.
+- CodeQL earned its place by catching the API CSRF gap before release.
 - Branch sync before review avoids last-minute merge friction.
