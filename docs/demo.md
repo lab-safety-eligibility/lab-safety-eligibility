@@ -1,5 +1,7 @@
 # Demo script
 
+> _Client (not a team member): İsmail Esat Uluöz (220316041), Lab Coordinator._
+
 Target: 15 minutes, followed by individual defense. The detailed defense prompts are in `docs/defense.md`.
 
 1. **Problem and scope (1 min).** Show the dashboard and state the client need: lab access depends on valid safety training, exceptions need Coordinator approval, and decisions need an audit trail.

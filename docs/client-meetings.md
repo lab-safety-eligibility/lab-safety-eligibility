@@ -2,7 +2,7 @@
 
 ## 2026-12-07 — Requirements kickoff
 
-**Attendees:** Alihan Esentaş, İsmail Esat Uluöz (Lab Coordinator)
+**Attendees:** Alihan Esentaş, İsmail Esat Uluöz (Lab Coordinator; client, not a team member; 220316041)
 
 **Findings:**
 
