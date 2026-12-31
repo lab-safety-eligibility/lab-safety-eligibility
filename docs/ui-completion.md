@@ -14,6 +14,12 @@ Date: 31 December 2026
 - Coordinator-only approve and reject actions.
 - Self-decision rejection and audit entries.
 
+## Reports and notifications
+
+- Compliance report by lab category with CSV export.
+- Expiring-training and pending-exception notifications with read state.
+- Coordinator and Technician access to reports.
+
 ## Management
 
 - People and roles: create, edit, and delete people; assign Coordinator, Technician, Researcher, or Student.
