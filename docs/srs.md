@@ -23,13 +23,13 @@ The application is a web application with an ASP.NET Core MVC interface and a Po
 
 | Stakeholder | Interest |
 |---|---|
-| İsmail Esat Uluöz, Lab Coordinator | Approves access exceptions, owns the access policy |
+| İsmail Esat Uluöz (220316041), Lab Coordinator — _client, not a team member_ | Approves access exceptions, owns the access policy |
 | Lab Technician | Maintains training records and laboratory data |
 | Student / Researcher | Wants to know whether access is allowed |
 | Safety Trainer | Records completed safety trainings |
 | Development team | Builds and operates the system |
 
-Alihan Esentaş is the main contact for requirements and customer feedback.
+Alihan Esentaş is the main contact for requirements and customer feedback. Team members: Hakan Davdav (220316066), Beşir Seçilmiş (220316030), Alihan Esentaş (220316034), Mahmut Esat Kocabey (210316062).
 
 ## 4. Glossary
 

@@ -1,5 +1,7 @@
 # Demo and individual defense
 
+> _Client (not a team member): İsmail Esat Uluöz (220316041), Lab Coordinator._
+
 ## 15-minute demonstration
 
 | Time | Segment | Evidence |
@@ -26,7 +28,7 @@
 
 ## Individual defense
 
-### Hakan Davdav — DevOps and delivery
+### Hakan Davdav — 220316066 — DevOps and delivery
 
 **Show:** release workflow, image tag, health, rollback rehearsal, CI failure correction.
 
@@ -38,7 +40,7 @@
 
 **Evidence:** PRs #58, #59, #63, #85; `docs/deployment-evidence.md`, `docs/ci-history.md`.
 
-### Beşir Seçilmiş — testing and quality
+### Beşir Seçilmiş — 220316030 — testing and quality
 
 **Show:** coverage gate, repository/smoke tests, fault-injection diagnostic, defect learning.
 
@@ -50,7 +52,7 @@
 
 **Evidence:** PR #58, `docs/quality-gates.md`, `docs/defects.md`, `docs/fault-injection.md`.
 
-### Alihan Esentaş — requirements and client
+### Alihan Esentaş — 220316034 — requirements and client
 
 **Show:** SRS, client feedback, CR-01/CR-02, customer feedback v1.4, evidence index.
 
@@ -62,7 +64,7 @@
 
 **Evidence:** `docs/srs.md`, `docs/client-meetings.md`, `docs/change-log.md`, `docs/customer-feedback-v14.md`, `docs/evidence-index.md`.
 
-### Mahmut Esat Kocabey — design and UI
+### Mahmut Esat Kocabey — 210316062 — design and UI
 
 **Show:** eligibility/exception screens, person profile/pass, dashboard, desktop theme, responsive/print behavior.
 

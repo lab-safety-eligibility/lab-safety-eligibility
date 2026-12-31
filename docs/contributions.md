@@ -2,7 +2,7 @@
 
 Commit counts are not used as a performance measure. The evidence below identifies the nature and impact of each contribution, including pairing, reviews, diagnosis, and delivery.
 
-## Hakan Davdav — `HakanDavdav`
+## Hakan Davdav — 220316066 — `HakanDavdav`
 
 - DevOps, CI/CD, Docker, GHCR, Cloudflare, releases, and deployment.
 - Bootstrap and CI PR #2; release pipeline and GHCR images for v0.1 to v1.6.
@@ -11,7 +11,7 @@ Commit counts are not used as a performance measure. The evidence below identifi
 - Deployment, rollback rehearsal, independent setup, backup/restore, and final evidence.
 - Reviews/merges: PRs #73, #74, #80, #81.
 
-## Beşir Seçilmiş — `Apexq`
+## Beşir Seçilmiş — 220316030 — `Apexq`
 
 - Test strategy, TDD evidence, coverage, smoke tests, and quality gates.
 - Coverage/repository/smoke/auth PR #58; security/load/backup/accessibility PR #59.
@@ -19,7 +19,7 @@ Commit counts are not used as a performance measure. The evidence below identifi
 - Fault-injection diagnostic and defect learning in `docs/defects.md`.
 - Final quality and test reports.
 
-## Alihan Esentaş — `Alihanesentas`
+## Alihan Esentaş — 220316034 — `Alihanesentas`
 
 - Requirements, SRS, client communication, change log, traceability, and final reporting.
 - Client meetings and CR-01/CR-02; customer feedback issues #75 and #76.
@@ -27,7 +27,7 @@ Commit counts are not used as a performance measure. The evidence below identifi
 - Evidence index, demo, defense guide, and contribution records.
 - Reviews/merges: PR #78; requirements validation with the customer role.
 
-## Mahmut Esat Kocabey — `EsatKocabey`
+## Mahmut Esat Kocabey — 210316062 — `EsatKocabey`
 
 - Architecture, design, UI/UX consistency, and the visual system.
 - Co-author on eligibility/exception UI #69, management #70, reports/notifications #71, API/import #72, person profile/pass #77, dashboard/theme #78, #83, #85.
@@ -40,3 +40,5 @@ Commit counts are not used as a performance measure. The evidence below identifi
 - Reviews are visible on the public pull requests; merge duty rotated among the four members.
 - Every member contributed requirements, implementation, tests, or review evidence, not documentation alone.
 - Individual defense notes are in `docs/defense.md`.
+
+> _Client (not a team member): İsmail Esat Uluöz (220316041), Lab Coordinator._
