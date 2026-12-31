@@ -20,6 +20,6 @@ Stretch: US-10 to US-14, load test, SBOM, and container scan.
 - Coverage, smoke, auth, security, load, backup/restore, accessibility, CodeQL, container scan, and SBOM work merged.
 - v1.2 added the first quality-gate round.
 - v1.3 adds the completed UI, US-10 to US-14, the report, notifications, API, and CSV import.
-- Main reached 138 commits; the 120-commit target is met.
+- Main reached 145 commits; the 120-commit target is met.
 - Remaining: browser E2E, formal screen-reader/contrast audit, dependency graph, and manual token rotation.
 - Stretch US-10 to US-14 were delivered.
