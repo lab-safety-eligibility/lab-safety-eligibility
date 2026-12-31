@@ -12,37 +12,43 @@
 | Training record query and pagination | 1 |
 | Repository reads and writes | 6 |
 | Seeder idempotency and chemistry upgrade | 3 |
-| Smoke pages, sign-in, anti-forgery, and headers | 9 |
+| Smoke pages, sign-in, anti-forgery, and headers | 14 |
 | Eligibility performance baseline | 1 |
+| CSV import validation | 4 |
 
-Total: 34 tests. The suite includes PostgreSQL 16 repository and seeder tests and WebApplicationFactory smoke tests.
+Total: 43 tests. The suite includes PostgreSQL 16 repository and seeder tests and WebApplicationFactory smoke tests.
 
 ## Coverage
 
-- Business: 95.7% line coverage (222/232 lines).
-- DataAccess: 99.6% line coverage (518/520 lines).
+- Business: 92.2% line coverage (308/334 lines).
+- DataAccess: 95.4% line coverage (578/606 lines).
 - `scripts/check-coverage.sh` fails below 80% for either project.
 
 ## CI evidence
 
 - `ci / build-test` runs on every pull request.
 - Coverage, formatting, vulnerable-package, and container build checks run in the same job.
-- CodeQL passes on the final quality-gate pull request.
+- CodeQL passes on the final API/import pull request after the CSRF fix.
 - RED/GREEN runs are linked from `docs/tdd-evidence.md`.
 - The integration test starts PostgreSQL 16, applies migrations, and checks the idempotent chemistry upgrade.
 
 ## Operational checks
 
-- Load: 200 requests at 50 concurrent against `/Eligibility`; p95 24.8 ms, max 42.5 ms.
-- Backup/restore: a 16.7 KB custom-format dump restored to a scratch database; source and restored counts matched.
+- Load: 200 requests at 50 concurrent against `/Eligibility`; p95 23.4 ms on v1.2.
+- Backup/restore: a custom-format dump restored to a scratch database; source and restored counts matched.
 - Accessibility: eight marker checks passed; the full checklist is in `docs/accessibility-checklist.md`.
 
 ## Manual smoke checklist
 
 - `/` loads the dashboard.
-- `/Eligibility` shows the eligibility rule and policy notes.
-- `/TrainingRecords` filters by person and training type and paginates.
-- `/Audit` lists recent entries; CSV export requires a signed-in Coordinator or Technician.
+- `/Eligibility` performs a person, lab, and date check.
+- `/TrainingRecords` filters, paginates, and imports CSV for authorized users.
+- `/Exceptions` creates a request and lets the Coordinator approve or reject it.
+- `/Audit` lists entries; CSV export requires a signed-in Coordinator or Technician.
+- `/Reports` shows compliance rows and exports CSV.
+- `/Notifications` shows pending exceptions and read state.
+- `/Manage`, `/Persons`, `/TrainingTypes`, `/LabCategories`, and `/Labs` load for the Coordinator.
+- `/swagger` exposes the eligibility and exception API.
 - `/Account/Login` signs in a seeded user; `/Account/Profile` shows the claims.
 - `/health` returns `Healthy`.
 

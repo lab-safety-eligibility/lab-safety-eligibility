@@ -8,6 +8,8 @@
 - Iteration 2 retro #32, Iteration 3 planning #33, daily log #38
 - Quality gates: #52, #53, #54, #55, #56
 - Final delivery report: #57
+- US-10 to US-14 and completed UI: #64, #65, #66, #67
+- Final v1.3 report: #68
 
 ## Pull requests
 
@@ -30,6 +32,11 @@
 - Coverage, smoke, auth, and security: #58
 - Security scans, load, backup, and accessibility: #59
 - Final report and v1.2 release: #60
+- Eligibility and exception UI: #69
+- Management CRUD and roles: #70
+- Compliance report and notifications: #71
+- REST API and CSV import: #72
+- Final v1.3 report and release: #73
 
 ## Releases
 
@@ -39,11 +46,12 @@
 - v1.0: https://github.com/lab-safety-eligibility/lab-safety-eligibility/releases/tag/v1.0
 - v1.1: https://github.com/lab-safety-eligibility/lab-safety-eligibility/releases/tag/v1.1
 - v1.2: https://github.com/lab-safety-eligibility/lab-safety-eligibility/releases/tag/v1.2
+- v1.3: https://github.com/lab-safety-eligibility/lab-safety-eligibility/releases/tag/v1.3
 
 ## Quality evidence
 
 - `docs/quality-gates.md`: commands and results.
-- `docs/test-report.md`: 34 tests and coverage.
+- `docs/test-report.md`: 43 tests and coverage.
 - `docs/security.md`: CodeQL, container scan, SBOM, and known findings.
 - `docs/backup-restore.md`: backup, restore, and rollback rehearsal.
 - `docs/accessibility-checklist.md`: WCAG 2.1 AA marker review.

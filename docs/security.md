@@ -12,7 +12,7 @@ Date: 31 December 2026
 
 - Cookie authentication with a demo sign-in.
 - `[Authorize]` on the profile page and the audit export.
-- Anti-forgery validation on the login and logout POST actions.
+- Anti-forgery validation on the login, logout, exception, and exception API POST actions.
 - CSP, HSTS in production, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, and `Permissions-Policy`.
 - No secrets are committed; deployment secrets live under `/root/engineering/docker/secrets.env`.
 

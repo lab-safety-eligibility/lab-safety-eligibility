@@ -36,6 +36,16 @@ The baseline covers US-01 to US-06 as described in `requirements.md`.
 | 2026-12-31 | CodeQL, container scan, SBOM, load, backup/restore, and accessibility evidence | #54, #56 | #59 |
 | 2026-12-31 | Final report and v1.2 release | #57 | #60 |
 
+## Final product completion
+
+| Date | Change | Issue | PR |
+|---|---|---|---|
+| 2026-12-31 | Eligibility check form and exception request/decision screens | #64 | #69 |
+| 2026-12-31 | People, role, training type, lab category, and lab management | #65 | #70 |
+| 2026-12-31 | Compliance report and notification read state | #66 | #71 |
+| 2026-12-31 | Eligibility/exception API and CSV import | #67 | #72 |
+| 2026-12-31 | Final v1.3 report and release | #68 | #73 |
+
 ## CR-01 — Chemistry labs require Chemical Waste Management
 
 | Field | Value |
