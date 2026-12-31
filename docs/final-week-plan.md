@@ -23,6 +23,6 @@ Stretch: US-10 to US-14, load test, SBOM, and container scan.
 - v1.4 adds the customer profile, printable pass, eligibility-check audit, dashboard compliance, and visual refresh.
 - v1.5 adds the Windows 2002-inspired desktop theme.
 - v1.6 makes the window full screen and removes the Windows marks and taskbar.
-- Main reached 177 commits; the 120-commit target is met.
+- Main reached 183 commits; the 120-commit target is met.
 - Remaining: browser E2E, formal screen-reader/contrast audit, dependency graph, and manual token rotation.
 - Stretch US-10 to US-14 and the v1.4 customer requests were delivered.

@@ -1,85 +1,119 @@
 # Final report
 
-## Project
+## Release and source revision
 
-Lab Safety Eligibility is an ASP.NET Core MVC application for checking whether a person is eligible for a lab, tracking training expiry, approving time-limited exceptions, reviewing the audit history, reporting compliance, and managing the underlying reference data.
+- Release tag: **v1.6**
+- Source revision: **`63ebaf9df804aad07899ec13b50dddb0f94d827b`**
+- Release: https://github.com/lab-safety-eligibility/lab-safety-eligibility/releases/tag/v1.6
+- Image: `ghcr.io/lab-safety-eligibility/lab-safety-eligibility:v1.6`
+- Deployment: https://labeligibility.hakandavdav.dev/
+- Health: https://labeligibility.hakandavdav.dev/health
 
-## Delivered scope
+## Project and scope
 
-- US-01: training types and records, with expiry derived from the validity period.
-- US-02: lab categories and their required trainings.
-- US-03: eligibility checks with missing and expired training reporting.
-- US-04: 30-day expiry list and the training records page.
-- US-05: Coordinator-only exception approval with self-approval rejection.
-- US-06: audit recording and audit history page.
-- US-07: training record search, filter, and pagination.
-- US-08: audit CSV export.
-- US-09: coordinator dashboard with counts and recent audit activity.
-- US-10: people and role management for Coordinators.
-- US-11: compliance report by lab category with CSV export.
-- US-12: expiring-training and pending-exception notifications with read state.
-- US-13: eligibility and exception decision API with Swagger.
-- US-14: training-record CSV import with row-level validation errors.
-- CR-01: chemistry waste requirement, with an idempotent upgrade for existing databases.
-- CR-02: 14-day maximum exception duration.
-- Customer feedback v1.4: person profile, printable eligibility pass, eligibility-check audit, dashboard compliance snapshot, training status badges, and a visual refresh.
-- UI: dashboard, eligibility form and pass, training records, import, exceptions, audit, reports, notifications, management, account, and navigation pages.
-- Security: cookie sign-in, role checks, anti-forgery, CSP, HSTS, and security headers.
-- Quality: coverage gate, smoke and role tests, performance baseline, load check, backup/restore rehearsal, CodeQL, Trivy scan, SBOM, and accessibility markers.
-- CI/CD: build and test on pull requests; releases v0.1 through v1.6; public GHCR images; Docker and Cloudflare deployment.
+Lab Safety Eligibility is an ASP.NET Core MVC application for a laboratory coordinator. It tracks safety training, checks whether a person is eligible for a lab, handles time-limited exceptions, records audit history, reports compliance, and manages the reference data.
 
-## Architecture
+The client is İsmail Esat Uluöz, Lab Coordinator. Alihan Esentaş relayed requirements and feedback. The client was simulated as allowed by the assignment; no real meetings or statements were invented.
 
-- `Shared`: entities, enums, and repository interfaces.
+The delivered MVP covers a coherent end-to-end workflow:
+
+- US-01 to US-09: training records, lab requirements, eligibility, expiry, exceptions, audit, search/filter/pagination, CSV export, and the coordinator dashboard.
+- US-10 to US-14: people and role management, compliance report, notifications, eligibility/exception API with Swagger, and training-record CSV import.
+- CR-01: chemistry labs require Chemical Waste Management training.
+- CR-02: exceptions are limited to 14 days.
+- Customer feedback v1.4: person profile, printable eligibility pass, eligibility-check audit, dashboard compliance snapshot, and status badges.
+- v1.5/v1.6: a full-screen, early-2000s Windows-inspired desktop theme without Windows logos or taskbar marks.
+
+Deferred features: physical door integration, biometric devices, email notifications, production identity provider, legal compliance certification, browser E2E, and a formal WCAG audit.
+
+## Architecture and decisions
+
+- `Shared`: entities, enums, repository interfaces.
 - `Business`: eligibility, category, expiry, exception, audit, query, export, and CSV import services.
-- `DataAccess`: EF Core, PostgreSQL, repositories, migrations, seeding, and notification read state.
-- `Presentation`: ASP.NET Core MVC controllers, Razor views, cookie authentication, and API controllers.
+- `DataAccess`: EF Core, PostgreSQL 16, repositories, migrations, and seeding.
+- `Presentation`: MVC controllers, Razor views, cookie authentication, API controllers, and Swagger.
 - `Testing`: xUnit, Moq, Testcontainers PostgreSQL, WebApplicationFactory, and Coverlet.
 
-The eligibility rule is pure and reusable. Services compose repositories, and the chemistry upgrade is idempotent at startup.
+Important decisions:
 
-## Quality
+- XP with short iterations, pairing, TDD, refactoring, collective ownership, and CI.
+- .NET 8 / ASP.NET Core MVC with Razor and Bootstrap.
+- PostgreSQL 16 and EF Core migrations.
+- Docker Compose, GHCR images, and a Cloudflare Tunnel.
+- Protected `main`, short-lived branches, pull requests, one approval, and a required `ci / build-test` check.
+- Synthetic data only; no production personal data.
+- Demo cookie authentication; a real deployment should use the institution identity provider.
 
-- 44 automated tests, including PostgreSQL repository and seeder tests, WebApplicationFactory smoke tests, and CSV import tests.
-- Line coverage: Business 92.2%, DataAccess 95.4%; the CI gate requires 80% for both.
-- The required `ci / build-test` check runs on every pull request.
-- Branch protection requires one review and a green build before merge.
-- Formatting, vulnerable-package, coverage, and container build checks run in CI.
-- CodeQL passes; it caught the API CSRF gap, which was fixed with anti-forgery validation.
-- The container scan and SPDX SBOM workflow is in place and the security workflow passes.
-- Dependency review is blocked because the repository dependency graph is off and the available token cannot change security settings; the vulnerable-package scan is the fallback.
-- The 1,000-record eligibility baseline runs under 100 ms. The v1.4.1 50-concurrent load check measured p95 106.1 ms.
-- The PostgreSQL backup restored to a scratch database with matching counts: 4 persons, 8 records, 1 exception, and 0 notification reads.
-- Accessibility marker checks passed for language, skip link, viewport, navigation label, form labels, pagination state, and table headers.
-- Main reached 177 commits; the 120-commit target is met.
-- Known gaps: a full browser E2E suite, a formal screen-reader and contrast audit, the dependency graph, and manual token rotation.
+The detailed decisions are in `docs/decisions.md`.
 
-## Deployment
+## Deviations from the plan
 
-- The v1.6 image is the final release for this delivery.
-- The image is deployed through the Docker Compose stack and Cloudflare Tunnel.
-- `https://labeligibility.hakandavdav.dev/health` returns HTTP 200, and the main pages were checked after deployment.
-- The v1.3 image carried the completed product scope; v1.4.1 added the customer profile, pass, dashboard, and first visual refresh; v1.5 added the desktop theme; v1.6 makes it full screen and removes the Windows marks and taskbar.
+- The six-week window was compressed; the final week carried a large share of the UI and quality work.
+- The 120-commit target was met after the final scope expansion; main reached 183 commits.
+- The v1.4 image publish failed with a transient GHCR blob error. The same source was published as v1.4.1 and deployed.
+- Dependency review could not run because the repository dependency graph is disabled and the available token cannot change security settings. The vulnerable-package scan is the fallback.
+- Browser E2E, a formal screen-reader/contrast audit, and token rotation remain follow-ups.
+- The UI scope expanded after the customer asked for a profile, printable pass, dashboard clarity, and a more distinctive visual style.
 
-## Post-v1.4 improvements
+## Requirement changes
 
-- Windows 2002-inspired desktop theme: blue title bar, beige chrome, menu bar, status bar, beveled controls, and Explorer-style tables. v1.6 removes the Windows flag, Start button, taskbar, and window controls and fills the viewport.
-- Responsive and print fallbacks keep the app usable and the eligibility pass printable.
+- CR-01: chemistry labs additionally require Chemical Waste Management training. The seed upgrade is idempotent; the change affected US-02, US-03, tests, and UI labels.
+- CR-02: exception duration is capped at 14 days. The change affected US-05, validation, tests, and the request UI.
+- Customer feedback v1.4: person profile, printable eligibility pass, eligibility-check audit, dashboard compliance snapshot, training status badges, and a visual refresh.
+- v1.5/v1.6: the customer-facing style changed to a full-screen early-2000s desktop theme; Windows logos, Start, taskbar, and window-control glyphs were removed.
 
-## Post-v1.3 improvements
+The change records are in `docs/change-log.md` and `docs/customer-feedback-v14.md`.
 
-- Person profile with training status, exceptions, and lab eligibility.
-- Printable eligibility pass with a verification code.
-- Eligibility checks and printed passes in the audit history.
-- Dashboard compliance snapshot and recent eligibility checks.
-- Valid, expiring, and expired training badges.
-- Branded navigation, dashboard hero, coloured stat cards, and a focused sign-in card.
+## Testing and quality results
 
-## What we learned
+- 44 automated tests, including PostgreSQL repository/seeder tests, WebApplicationFactory smoke tests, and CSV import tests.
+- Business line coverage: 92.2% (308/334 lines).
+- DataAccess line coverage: 95.4% (578/606 lines).
+- CI enforces 80% line coverage for Business and DataAccess.
+- The 1,000-record eligibility baseline runs under 100 ms.
+- The v1.6 50-concurrent load check measured p95 91.8 ms.
+- Backup/restore rehearsal matched 4 persons, 8 records, 1 exception, and 0 notification reads.
+- Eight accessibility marker checks pass; the full checklist is in `docs/accessibility-checklist.md`.
+- CodeQL passes; it caught and corrected the API CSRF gap.
+- The security workflow uploads Trivy SARIF and an SPDX SBOM.
+- The fault-injection diagnostic detected the expiry-boundary change; see `docs/defects.md` and `docs/fault-injection.md`.
+
+## Delivery and operation
+
+- The v1.6 image is deployed with Docker Compose and Cloudflare Tunnel.
+- The web container is healthy; `/`, `/Eligibility`, `/TrainingRecords`, `/Audit`, `/Account/Login`, `/swagger/index.html`, and `/health` return 200.
+- Signed-in profile, exceptions, reports, notifications, management, import, and audit export return 200.
+- Unauthenticated `/Audit/Export` returns 302.
+- A rollback rehearsal moved the stack from v1.6 to v1.5 and back, with health 200 at each step.
+- A fresh clone restored, built, and passed all 44 tests independently.
+- The setup guide is `docs/setup.md`; deployment evidence is in `docs/deployment-evidence.md`.
+
+## Open limitations
+
+- No full browser E2E suite.
+- No formal screen-reader/contrast audit.
+- Dependency review is blocked by repository settings.
+- Testcontainers brings test-only transitive advisories (SSH.NET, System.Net.Http, System.Text.RegularExpressions).
+- Token rotation is manual and was not performed.
+- The demo sign-in uses a shared password; production would use the institution identity provider.
+- Physical doors, email notifications, biometrics, and legal compliance certification are out of scope.
+
+## Process learning
 
 - Small TDD steps and reviews outside the author pair kept the code stable.
-- Scope growth needs a must-have/stretch split; the final week was compressed.
-- Starting the UI and quality gates earlier would have reduced the pressure at the end.
+- Pairing records and linked work were more useful than raw commit counts.
 - CodeQL earned its place by catching the API CSRF gap before release.
+- Coverage became meaningful only after the repository layer was tested.
 - Customer feedback was most useful when it described a real workflow, such as the printed door pass.
-- Branch sync before review avoids last-minute merge friction.
+- Scope growth needs a must-have/stretch split and an explicit Definition of Done that includes UI acceptance.
+- Release recovery must include the image and the database migration, not only the source tag.
+
+## Evidence and defense
+
+- Evidence index: `docs/evidence-index.md`
+- Contribution records: `docs/contributions.md`
+- Demo: `docs/demo.md`
+- Individual defense: `docs/defense.md`
+- Release tag and source revision: v1.6 at `63ebaf9df804aad07899ec13b50dddb0f94d827b`
+
+The product scope, requirements changes, testing, CI, delivery, and limitations above are supported by the linked artifacts. The remaining gaps are explicit follow-ups, not hidden claims.

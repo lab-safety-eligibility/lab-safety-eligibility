@@ -1,17 +1,27 @@
 # Documentation
 
-Planned documents:
-
 - `srs.md` — software requirements specification
 - `requirements.md` — requirement table and traceability
 - `change-log.md` — change requests and decisions
 - `client-meetings.md` — customer meetings and findings
+- `customer-feedback-v14.md` — v1.4 customer feedback
 - `diagrams/` — use case, class, sequence, and state diagrams
 - `decisions.md` — architecture decision records
 - `tdd-evidence.md` — red/green/refactor cycles
-- `defects.md` — defect log
+- `defects.md` — defect log and fault-injection summary
+- `fault-injection.md` — controlled boundary diagnostic
 - `risks.md` — risk register
 - `pairing-log.md` — pairing sessions
 - `retros.md` — iteration retrospectives
+- `process-improvements.md` — before/after process changes
+- `contributions.md` — contribution records
+- `ci-history.md` — CI runs, failures, and corrections
+- `deployment-evidence.md` — release, setup, and rollback evidence
 - `setup.md` — setup and operation
 - `project-plan.md` — delivery plan
+- `final-report.md` — final delivery report
+- `evidence-index.md` — single evidence index
+- `demo.md` — 15-minute demo script
+- `defense.md` — individual defense guide
+- `quality-gates.md`, `test-report.md`, `security.md`, `backup-restore.md`, `accessibility-checklist.md`
+- `api-and-import.md`, `reports-notifications.md`, `ui-completion.md`, `visual-refresh.md`, `visual-refresh-v15.md`
