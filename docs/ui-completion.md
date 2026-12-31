@@ -2,7 +2,7 @@
 
 Date: 31 December 2026
 
-Status: complete for US-01 to US-14. The remaining quality follow-ups are browser E2E, a formal screen-reader/contrast audit, the dependency graph, and token rotation.
+Status: complete for US-01 to US-14 and the v1.4 customer feedback. The remaining quality follow-ups are browser E2E, a formal screen-reader/contrast audit, the dependency graph, and token rotation.
 
 ## Eligibility
 
@@ -21,6 +21,7 @@ Status: complete for US-01 to US-14. The remaining quality follow-ups are browse
 - Person profile with training status, exceptions, and eligibility per lab.
 - Printable eligibility pass with a verification code.
 - Eligibility checks and printed passes appear in the audit history.
+- Visual refresh with a branded navigation, dashboard hero, and consistent cards and forms.
 
 ## Reports and notifications
 

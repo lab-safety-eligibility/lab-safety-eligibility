@@ -10,6 +10,9 @@
 - Final delivery report: #57
 - US-10 to US-14 and completed UI: #64, #65, #66, #67
 - Final v1.3 report: #68
+- Customer profile/pass: #75
+- Dashboard and visual refresh: #76
+- Final v1.4 report: #79
 
 ## Pull requests
 
@@ -37,6 +40,9 @@
 - Compliance report and notifications: #71
 - REST API and CSV import: #72
 - Final v1.3 report and release: #73
+- Person profile, pass, and check audit: #77
+- Dashboard and visual refresh: #78
+- Final v1.4 report and release: #80
 
 ## Releases
 
@@ -47,11 +53,14 @@
 - v1.1: https://github.com/lab-safety-eligibility/lab-safety-eligibility/releases/tag/v1.1
 - v1.2: https://github.com/lab-safety-eligibility/lab-safety-eligibility/releases/tag/v1.2
 - v1.3: https://github.com/lab-safety-eligibility/lab-safety-eligibility/releases/tag/v1.3
+- v1.4: https://github.com/lab-safety-eligibility/lab-safety-eligibility/releases/tag/v1.4
 
 ## Quality evidence
 
 - `docs/quality-gates.md`: commands and results.
-- `docs/test-report.md`: 43 tests and coverage.
+- `docs/test-report.md`: 44 tests and coverage.
+- `docs/customer-feedback-v14.md`: customer requests and delivery.
+- `docs/visual-refresh.md`: theme and layout changes.
 - `docs/security.md`: CodeQL, container scan, SBOM, and known findings.
 - `docs/backup-restore.md`: backup, restore, and rollback rehearsal.
 - `docs/accessibility-checklist.md`: WCAG 2.1 AA marker review.
