@@ -2,6 +2,8 @@
 
 Date: 31 December 2026
 
+Status: complete for US-01 to US-14. The remaining quality follow-ups are browser E2E, a formal screen-reader/contrast audit, the dependency graph, and token rotation.
+
 ## Eligibility
 
 - Person, lab, and check-date form.
