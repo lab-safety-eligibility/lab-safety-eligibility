@@ -130,6 +130,12 @@ public class SmokeTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.OK, profile.StatusCode);
         Assert.Equal(HttpStatusCode.OK, export.StatusCode);
         Assert.Equal("text/csv", export.Content.Headers.ContentType?.MediaType);
+
+        foreach (var path in new[] { "/Manage", "/Persons", "/TrainingTypes", "/LabCategories", "/Labs" })
+        {
+            var page = await _client.GetAsync(path);
+            Assert.Equal(HttpStatusCode.OK, page.StatusCode);
+        }
     }
 
     [Fact]

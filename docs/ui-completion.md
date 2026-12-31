@@ -14,7 +14,15 @@ Date: 31 December 2026
 - Coordinator-only approve and reject actions.
 - Self-decision rejection and audit entries.
 
+## Management
+
+- People and roles: create, edit, and delete people; assign Coordinator, Technician, Researcher, or Student.
+- Training types: create, edit, and delete names and validity periods.
+- Lab categories: create, edit, and delete categories and their required trainings.
+- Labs: create, edit, and delete labs and their categories.
+- All management actions write audit entries.
+
 ## Navigation
 
-- Eligibility and exceptions are linked from the main navigation.
+- Eligibility, exceptions, and the Coordinator-only manage hub are linked from the main navigation.
 - Exception actions are hidden for non-Coordinator users.
