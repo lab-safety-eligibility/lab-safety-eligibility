@@ -16,6 +16,12 @@ Status: complete for US-01 to US-14. The remaining quality follow-ups are browse
 - Coordinator-only approve and reject actions.
 - Self-decision rejection and audit entries.
 
+## Person profile and pass
+
+- Person profile with training status, exceptions, and eligibility per lab.
+- Printable eligibility pass with a verification code.
+- Eligibility checks and printed passes appear in the audit history.
+
 ## Reports and notifications
 
 - Compliance report by lab category with CSV export.

@@ -1,0 +1,58 @@
+@model EligibilityPassViewModel
+@{
+    ViewData["Title"] = "Eligibility pass";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3 no-print">
+    <h1 class="h3 mb-0">Eligibility pass</h1>
+    <div class="d-flex gap-2">
+        <button type="button" class="btn btn-primary" onclick="window.print()">Print</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Back to check</a>
+    </div>
+</div>
+
+<div class="eligibility-pass">
+    <div class="d-flex justify-content-between align-items-start border-bottom pb-3 mb-3">
+        <div>
+            <p class="text-uppercase text-muted small mb-1">Lab Safety Eligibility</p>
+            <h2 class="h4 mb-0">@Model.PersonName</h2>
+            <p class="text-muted mb-0">@Model.PersonEmail</p>
+        </div>
+        @if (Model.Result.IsEligible)
+        {
+            <span class="badge text-bg-success fs-6">Eligible</span>
+        }
+        else
+        {
+            <span class="badge text-bg-danger fs-6">Not eligible</span>
+        }
+    </div>
+
+    <dl class="row mb-3">
+        <dt class="col-sm-3">Lab</dt>
+        <dd class="col-sm-9">@Model.LabName</dd>
+        <dt class="col-sm-3">Category</dt>
+        <dd class="col-sm-9">@Model.CategoryName</dd>
+        <dt class="col-sm-3">Check date</dt>
+        <dd class="col-sm-9">@Model.CheckDate.ToString("yyyy-MM-dd")</dd>
+        <dt class="col-sm-3">Verification</dt>
+        <dd class="col-sm-9"><code>@Model.VerificationCode</code></dd>
+    </dl>
+
+    @if (!Model.Result.IsEligible)
+    {
+        <div class="alert alert-warning">
+            <strong>Missing or expired trainings</strong>
+            <ul class="mb-0 mt-2">
+                @foreach (var name in Model.MissingTrainingNames.Concat(Model.ExpiredTrainingNames))
+                {
+                    <li>@name</li>
+                }
+            </ul>
+        </div>
+    }
+
+    <p class="text-muted small mb-0">
+        This pass reflects the records on the check date. The verification code can be compared with the audit entry.
+    </p>
+</div>

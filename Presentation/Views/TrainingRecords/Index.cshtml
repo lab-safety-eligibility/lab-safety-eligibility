@@ -2,6 +2,7 @@
 @{
     ViewData["Title"] = "Training Records";
     var pageCount = Math.Max(1, (int)Math.Ceiling(Model.Records.TotalCount / (double)Model.Records.PageSize));
+    var today = DateOnly.FromDateTime(DateTime.UtcNow);
 }
 
 <h1 class="h3">Training records</h1>
@@ -51,6 +52,7 @@ else
             <th scope="col">Training</th>
             <th scope="col">Completed</th>
             <th scope="col">Expires</th>
+            <th scope="col">Status</th>
         </tr>
     </thead>
     <tbody>
@@ -60,6 +62,20 @@ else
                 <td>@record.TrainingType.Name</td>
                 <td>@record.CompletedOn.ToString("yyyy-MM-dd")</td>
                 <td>@record.ExpiresOn.ToString("yyyy-MM-dd")</td>
+                <td>
+                    @if (record.ExpiresOn < today)
+                    {
+                        <span class="badge text-bg-danger">Expired</span>
+                    }
+                    else if (record.ExpiresOn <= today.AddDays(30))
+                    {
+                        <span class="badge text-bg-warning">Expiring</span>
+                    }
+                    else
+                    {
+                        <span class="badge text-bg-success">Valid</span>
+                    }
+                </td>
             </tr>
         }
     </tbody>

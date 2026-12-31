@@ -44,12 +44,24 @@
 @if (Model.Result is not null)
 {
     <div class="alert @(Model.Result.IsEligible ? "alert-success" : "alert-warning")" role="status">
-        <h2 class="h5 mb-1">@Model.PersonName at @Model.LabName</h2>
-        <p class="mb-0">
-            @(Model.Result.IsEligible
-                ? "Eligible on the selected date."
-                : "Not eligible on the selected date.")
-        </p>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <h2 class="h5 mb-1">@Model.PersonName at @Model.LabName</h2>
+                <p class="mb-0">
+                    @(Model.Result.IsEligible
+                        ? "Eligible on the selected date."
+                        : "Not eligible on the selected date.")
+                </p>
+            </div>
+            @if (Model.PersonId is not null && Model.LabId is not null)
+            {
+                <a class="btn btn-sm btn-outline-dark"
+                   asp-action="Pass"
+                   asp-route-personId="@Model.PersonId"
+                   asp-route-labId="@Model.LabId"
+                   asp-route-date="@Model.CheckDate.ToString("yyyy-MM-dd")">Print pass</a>
+            }
+        </div>
     </div>
 
     @if (Model.MissingTrainingNames.Count > 0)

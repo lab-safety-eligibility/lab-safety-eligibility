@@ -43,6 +43,60 @@
     </div>
 </div>
 
+<div class="row g-4 mb-4">
+    <div class="col-lg-7">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h2 class="h5 mb-0">Compliance snapshot</h2>
+                <span class="text-muted small">Eligible people by category</span>
+            </div>
+            <div class="card-body">
+                @foreach (var row in Model.CategoryCompliance)
+                {
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>@row.Name</span>
+                            <span>@row.Eligible / @row.Total</span>
+                        </div>
+                        <div class="progress" role="progressbar" aria-label="@row.Name eligibility" aria-valuenow="@row.Percentage" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" style="width:@row.Percentage%"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h2 class="h5 mb-0">Recent eligibility checks</h2>
+                <a class="btn btn-sm btn-outline-primary" asp-controller="Eligibility" asp-action="Index">Check</a>
+            </div>
+            <div class="card-body">
+                @if (Model.RecentChecks.Count == 0)
+                {
+                    <p class="text-muted mb-0">No eligibility checks yet.</p>
+                }
+                else
+                {
+                    <ul class="list-unstyled mb-0">
+                        @foreach (var check in Model.RecentChecks)
+                        {
+                            <li class="border-bottom py-2">
+                                <div class="d-flex justify-content-between gap-2">
+                                    <span class="small">@check.Actor</span>
+                                    <span class="text-muted small">@check.CreatedAt.ToString("MM-dd HH:mm")</span>
+                                </div>
+                                <div class="text-muted small">@check.Details</div>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="d-flex justify-content-between align-items-center mb-2">
     <h2 class="h5 mb-0">Recent audit</h2>
     <a class="btn btn-sm btn-outline-primary" asp-controller="Audit" asp-action="Index">Open audit</a>
