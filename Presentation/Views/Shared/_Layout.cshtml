@@ -20,11 +20,6 @@
                         <span>Lab Safety Eligibility</span>
                         <span class="window-subtitle">@ViewData["Title"]</span>
                     </div>
-                    <div class="window-controls" aria-hidden="true">
-                        <span class="window-control">_</span>
-                        <span class="window-control">&#9633;</span>
-                        <span class="window-control window-control--close">&times;</span>
-                    </div>
                 </div>
 
                 <nav class="navbar navbar-expand-lg window-menubar">
@@ -103,22 +98,6 @@
             </footer>
         </div>
 
-        <div class="taskbar" role="contentinfo">
-            <a class="start-button" asp-controller="Home" asp-action="Index">
-                <span class="start-flag" aria-hidden="true">
-                    <i></i><i></i><i></i><i></i>
-                </span>
-                <span>Start</span>
-            </a>
-            <div class="taskbar-tabs">
-                <a class="taskbar-tab taskbar-tab--active" asp-controller="Home" asp-action="Index">Lab Safety Eligibility</a>
-                <a class="taskbar-tab" asp-controller="Eligibility" asp-action="Index">Eligibility</a>
-                <a class="taskbar-tab" asp-controller="TrainingRecords" asp-action="Index">Training Records</a>
-            </div>
-            <div class="taskbar-tray">
-                <span id="taskbar-clock">--:--</span>
-            </div>
-        </div>
     </div>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

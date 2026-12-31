@@ -192,8 +192,7 @@ public class SmokeTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Contains("brand-mark", html);
         Assert.Contains("window-titlebar", html);
-        Assert.Contains("taskbar", html);
-        Assert.Contains("Start", html);
+        Assert.Contains("window-statusbar", html);
         Assert.Contains("Training and access status", html);
         Assert.Contains("Compliance snapshot", html);
         Assert.Contains("Recent eligibility checks", html);

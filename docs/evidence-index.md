@@ -12,6 +12,7 @@
 - Final v1.3 report: #68
 - Customer profile/pass: #75
 - Windows 2002-inspired desktop theme: #82
+- Full-screen window and no Windows marks: #84
 - Dashboard and visual refresh: #76
 - Final v1.4 report: #79
 
@@ -45,6 +46,7 @@
 - Dashboard and visual refresh: #78
 - Final v1.4 report and release: #80
 - Windows 2002-inspired desktop theme: #83
+- Full-screen window and no Windows marks: #85
 
 ## Releases
 
@@ -57,6 +59,7 @@
 - v1.3: https://github.com/lab-safety-eligibility/lab-safety-eligibility/releases/tag/v1.3
 - v1.4.1: https://github.com/lab-safety-eligibility/lab-safety-eligibility/releases/tag/v1.4.1
 - v1.5: https://github.com/lab-safety-eligibility/lab-safety-eligibility/releases/tag/v1.5
+- v1.6: https://github.com/lab-safety-eligibility/lab-safety-eligibility/releases/tag/v1.6
 
 ## Quality evidence
 
@@ -64,7 +67,7 @@
 - `docs/test-report.md`: 44 tests and coverage.
 - `docs/customer-feedback-v14.md`: customer requests and delivery.
 - `docs/visual-refresh.md`: theme and layout changes.
-- `docs/visual-refresh-v15.md`: desktop theme details.
+- `docs/visual-refresh-v15.md`: desktop theme and full-screen details.
 - `docs/security.md`: CodeQL, container scan, SBOM, and known findings.
 - `docs/backup-restore.md`: backup, restore, and rollback rehearsal.
 - `docs/accessibility-checklist.md`: WCAG 2.1 AA marker review.
