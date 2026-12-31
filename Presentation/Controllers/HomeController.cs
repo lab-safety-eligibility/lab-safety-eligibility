@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Business.Services;
 using DataAccess;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -11,11 +12,13 @@ public class HomeController : Controller
 {
     private readonly ILogger<HomeController> _logger;
     private readonly LabSafetyDbContext _db;
+    private readonly IEligibilityService _eligibility;
 
-    public HomeController(ILogger<HomeController> logger, LabSafetyDbContext db)
+    public HomeController(ILogger<HomeController> logger, LabSafetyDbContext db, IEligibilityService eligibility)
     {
         _logger = logger;
         _db = db;
+        _eligibility = eligibility;
     }
 
     public async Task<IActionResult> Index()
@@ -23,16 +26,42 @@ public class HomeController : Controller
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
         var soon = today.AddDays(30);
 
+        var categories = await _db.LabCategories
+            .Include(x => x.RequiredTrainings)
+            .OrderBy(x => x.Name)
+            .ToListAsync();
+        var persons = await _db.Persons.AsNoTracking().ToListAsync();
+        var records = await _db.TrainingRecords.AsNoTracking().ToListAsync();
+
+        var compliance = categories
+            .Select(category =>
+            {
+                var required = category.RequiredTrainings.Select(x => x.TrainingTypeId).ToList();
+                var eligible = persons.Count(person => _eligibility.Check(
+                    records.Where(record => record.PersonId == person.Id),
+                    required,
+                    today).IsEligible);
+
+                return new CategoryComplianceRow(category.Name, eligible, persons.Count);
+            })
+            .ToList();
+
         var model = new DashboardViewModel
         {
-            PersonCount = await _db.Persons.CountAsync(),
+            PersonCount = persons.Count,
             LabCount = await _db.Labs.CountAsync(),
-            ExpiringSoonCount = await _db.TrainingRecords.CountAsync(x => x.ExpiresOn >= today && x.ExpiresOn <= soon),
+            ExpiringSoonCount = records.Count(x => x.ExpiresOn >= today && x.ExpiresOn <= soon),
             PendingExceptionCount = await _db.AccessExceptions.CountAsync(x => x.Status == ExceptionStatus.Requested),
             RecentAudit = await _db.AuditEntries
                 .OrderByDescending(x => x.CreatedAt)
                 .Take(5)
-                .ToListAsync()
+                .ToListAsync(),
+            RecentChecks = await _db.AuditEntries
+                .Where(x => x.EntityType == "EligibilityCheck")
+                .OrderByDescending(x => x.CreatedAt)
+                .Take(5)
+                .ToListAsync(),
+            CategoryCompliance = compliance
         };
 
         return View(model);
