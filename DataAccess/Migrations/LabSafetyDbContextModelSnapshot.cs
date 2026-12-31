@@ -158,6 +158,31 @@ namespace DataAccess.Migrations
                     b.ToTable("LabCategoryTrainingRequirements");
                 });
 
+            modelBuilder.Entity("Shared.Entities.NotificationRead", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasMaxLength(160)
+                        .HasColumnType("character varying(160)");
+
+                    b.Property<Guid>("PersonId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("ReadAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PersonId", "Key")
+                        .IsUnique();
+
+                    b.ToTable("NotificationReads");
+                });
+
             modelBuilder.Entity("Shared.Entities.Person", b =>
                 {
                     b.Property<Guid>("Id")
@@ -278,6 +303,17 @@ namespace DataAccess.Migrations
                     b.Navigation("LabCategory");
 
                     b.Navigation("TrainingType");
+                });
+
+            modelBuilder.Entity("Shared.Entities.NotificationRead", b =>
+                {
+                    b.HasOne("Shared.Entities.Person", "Person")
+                        .WithMany()
+                        .HasForeignKey("PersonId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Person");
                 });
 
             modelBuilder.Entity("Shared.Entities.TrainingRecord", b =>

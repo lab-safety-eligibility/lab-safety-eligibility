@@ -11,6 +11,7 @@ public static class DbSeeder
         if (await db.TrainingTypes.AnyAsync(cancellationToken))
         {
             await EnsureChemistryWasteRequirementAsync(db, cancellationToken);
+            await EnsureDemoExceptionAsync(db, cancellationToken);
             return;
         }
 
@@ -111,6 +112,49 @@ public static class DbSeeder
             EntityType = "Database",
             EntityId = "initial",
             Details = "Initial synthetic training and lab data."
+        });
+
+        db.AccessExceptions.Add(new AccessException
+        {
+            Person = ayse,
+            LabCategory = general,
+            Reason = "Make-up lab after a schedule conflict",
+            RequestedBy = ayse.FullName,
+            StartsOn = today,
+            EndsOn = today.AddDays(7),
+            Status = ExceptionStatus.Requested
+        });
+
+        await db.SaveChangesAsync(cancellationToken);
+    }
+
+    private static async Task EnsureDemoExceptionAsync(LabSafetyDbContext db, CancellationToken cancellationToken)
+    {
+        var ayse = await db.Persons.FirstOrDefaultAsync(x => x.Email == "ayse.yilmaz@example.test", cancellationToken);
+        var general = await db.LabCategories.FirstOrDefaultAsync(x => x.Name == "General Labs", cancellationToken);
+
+        if (ayse is null || general is null)
+        {
+            return;
+        }
+
+        if (await db.AccessExceptions.AnyAsync(
+            x => x.PersonId == ayse.Id && x.Status == ExceptionStatus.Requested,
+            cancellationToken))
+        {
+            return;
+        }
+
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        db.AccessExceptions.Add(new AccessException
+        {
+            PersonId = ayse.Id,
+            LabCategoryId = general.Id,
+            Reason = "Make-up lab after a schedule conflict",
+            RequestedBy = ayse.FullName,
+            StartsOn = today,
+            EndsOn = today.AddDays(7),
+            Status = ExceptionStatus.Requested
         });
 
         await db.SaveChangesAsync(cancellationToken);

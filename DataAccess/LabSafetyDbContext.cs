@@ -17,6 +17,7 @@ public class LabSafetyDbContext : DbContext
     public DbSet<LabCategoryTrainingRequirement> LabCategoryTrainingRequirements => Set<LabCategoryTrainingRequirement>();
     public DbSet<AccessException> AccessExceptions => Set<AccessException>();
     public DbSet<AuditEntry> AuditEntries => Set<AuditEntry>();
+    public DbSet<NotificationRead> NotificationReads => Set<NotificationRead>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -99,6 +100,17 @@ public class LabSafetyDbContext : DbContext
             entity.Property(x => x.EntityType).HasMaxLength(120).IsRequired();
             entity.Property(x => x.EntityId).HasMaxLength(120).IsRequired();
             entity.Property(x => x.Details).HasMaxLength(1000);
+        });
+
+        modelBuilder.Entity<NotificationRead>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Key).HasMaxLength(160).IsRequired();
+            entity.HasIndex(x => new { x.PersonId, x.Key }).IsUnique();
+            entity.HasOne(x => x.Person)
+                .WithMany()
+                .HasForeignKey(x => x.PersonId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
 
         base.OnModelCreating(modelBuilder);
