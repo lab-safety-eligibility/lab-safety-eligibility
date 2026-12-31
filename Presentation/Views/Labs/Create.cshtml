@@ -1,0 +1,31 @@
+@model LabFormViewModel
+@{
+    ViewData["Title"] = "Add lab";
+}
+
+<h1 class="h3">Add lab</h1>
+<form asp-action="Create" method="post" class="col-md-6">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="LabCategoryId" class="form-label">Category</label>
+        <select asp-for="LabCategoryId" class="form-select">
+            <option value="">Select a category</option>
+            @foreach (var category in Model.LabCategories)
+            {
+                <option value="@category.Id">@category.Name</option>
+            }
+        </select>
+        <span asp-validation-for="LabCategoryId" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
