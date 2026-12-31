@@ -95,6 +95,16 @@ public class SmokeTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task ReportsAndNotificationsRequireSignIn()
+    {
+        var reports = await _client.GetAsync("/Reports");
+        var notifications = await _client.GetAsync("/Notifications");
+
+        Assert.Equal(HttpStatusCode.Redirect, reports.StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect, notifications.StatusCode);
+    }
+
+    [Fact]
     public async Task AuditExportRequiresSignIn()
     {
         var response = await _client.GetAsync("/Audit/Export");
@@ -131,7 +141,7 @@ public class SmokeTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.OK, export.StatusCode);
         Assert.Equal("text/csv", export.Content.Headers.ContentType?.MediaType);
 
-        foreach (var path in new[] { "/Manage", "/Persons", "/TrainingTypes", "/LabCategories", "/Labs" })
+        foreach (var path in new[] { "/Manage", "/Persons", "/TrainingTypes", "/LabCategories", "/Labs", "/Reports", "/Notifications" })
         {
             var page = await _client.GetAsync(path);
             Assert.Equal(HttpStatusCode.OK, page.StatusCode);

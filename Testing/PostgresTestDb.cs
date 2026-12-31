@@ -47,7 +47,7 @@ public sealed class PostgresTestDb : IAsyncDisposable
         await using var db = new LabSafetyDbContext(options);
         await db.Database.EnsureCreatedAsync();
         await db.Database.ExecuteSqlRawAsync(
-            "TRUNCATE TABLE \"TrainingRecords\", \"LabCategoryTrainingRequirements\", \"AccessExceptions\", \"AuditEntries\", \"Labs\", \"LabCategories\", \"TrainingTypes\", \"Persons\" CASCADE");
+            "TRUNCATE TABLE \"NotificationReads\", \"TrainingRecords\", \"LabCategoryTrainingRequirements\", \"AccessExceptions\", \"AuditEntries\", \"Labs\", \"LabCategories\", \"TrainingTypes\", \"Persons\" CASCADE");
     }
 
     public static async Task<PostgresTestDb> CreateAsync()
