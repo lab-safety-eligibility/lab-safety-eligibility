@@ -16,5 +16,9 @@ Stretch: US-10 to US-14, load test, SBOM, and container scan.
 - US-07, US-08, and US-09 merged.
 - v0.3 RC released on 28 December, one day after the original target.
 - v1.0 released on 28 December.
-- Post-v1.0: formatting/vulnerable-package gates (#49) and UI polish (#50) are on main.
-- Remaining: coverage/E2E gates, SBOM, load test, backup/restore, and the WCAG audit; a v1.1 release is optional.
+- v1.1 added the dashboard, quality gates, and UI polish.
+- Coverage, smoke, auth, security, load, backup/restore, accessibility, CodeQL, container scan, and SBOM work merged.
+- v1.2 is the final release.
+- Remaining: buffer only, then archive and token rotation.
+- The 120-commit target was not met; main had 99 commits before the final documentation merge.
+- Stretch US-10 to US-14 were not delivered.

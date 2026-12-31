@@ -6,6 +6,8 @@
 - US-07 #34, US-08 #35, US-09 #47
 - CR-01 #36, CR-02 #37
 - Iteration 2 retro #32, Iteration 3 planning #33, daily log #38
+- Quality gates: #52, #53, #54, #55, #56
+- Final delivery report: #57
 
 ## Pull requests
 
@@ -24,6 +26,10 @@
 - US-09 dashboard: #48
 - Quality gates: #49
 - UI polish and accessibility: #50
+- Post-v1.0 evidence: #51
+- Coverage, smoke, auth, and security: #58
+- Security scans, load, backup, and accessibility: #59
+- Final report and v1.2 release: #60
 
 ## Releases
 
@@ -31,6 +37,17 @@
 - v0.2: https://github.com/lab-safety-eligibility/lab-safety-eligibility/releases/tag/v0.2
 - v0.3: https://github.com/lab-safety-eligibility/lab-safety-eligibility/releases/tag/v0.3
 - v1.0: https://github.com/lab-safety-eligibility/lab-safety-eligibility/releases/tag/v1.0
+- v1.1: https://github.com/lab-safety-eligibility/lab-safety-eligibility/releases/tag/v1.1
+- v1.2: https://github.com/lab-safety-eligibility/lab-safety-eligibility/releases/tag/v1.2
+
+## Quality evidence
+
+- `docs/quality-gates.md`: commands and results.
+- `docs/test-report.md`: 34 tests and coverage.
+- `docs/security.md`: CodeQL, container scan, SBOM, and known findings.
+- `docs/backup-restore.md`: backup, restore, and rollback rehearsal.
+- `docs/accessibility-checklist.md`: WCAG 2.1 AA marker review.
+- `scripts/check-coverage.sh`, `scripts/load-test.sh`, `scripts/check-accessibility.sh`.
 
 ## TDD and deployment
 
