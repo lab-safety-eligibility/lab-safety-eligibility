@@ -6,7 +6,7 @@ Last updated: 31 December 2026
 
 | Gate | Evidence |
 |---|---|
-| Unit and integration tests | 43 tests pass locally and in CI |
+| Unit and integration tests | 44 tests pass locally and in CI |
 | Coverage | Business 92.2%, DataAccess 95.4%; the CI gate requires 80% line coverage for both |
 | Formatting | `dotnet format whitespace LabSafety.sln --verify-no-changes --no-restore` |
 | Vulnerable packages | `dotnet list package --vulnerable --include-transitive` |
@@ -15,7 +15,7 @@ Last updated: 31 December 2026
 | Anti-forgery | Login and exception API POSTs without a token are rejected |
 | Security headers | CSP, HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy |
 | Performance baseline | 1,000 eligibility records under 100 ms locally |
-| Load check | 200 requests at 50 concurrent; p95 83.5 ms on v1.3 against the deployed eligibility page |
+| Load check | 200 requests at 50 concurrent; p95 83.5 ms against the deployed eligibility page |
 | Backup and restore | PostgreSQL dump restored to a scratch database; 4 persons, 8 records, and 1 audit entry matched |
 | Accessibility markers | 8 checks passed on the deployed pages |
 | CodeQL | Passes; it caught the API CSRF gap before release |
