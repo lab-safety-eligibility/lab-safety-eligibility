@@ -26,7 +26,7 @@ Lab Safety Eligibility is an ASP.NET Core MVC application for checking whether a
 - UI: dashboard, eligibility form and pass, training records, import, exceptions, audit, reports, notifications, management, account, and navigation pages.
 - Security: cookie sign-in, role checks, anti-forgery, CSP, HSTS, and security headers.
 - Quality: coverage gate, smoke and role tests, performance baseline, load check, backup/restore rehearsal, CodeQL, Trivy scan, SBOM, and accessibility markers.
-- CI/CD: build and test on pull requests; releases v0.1 through v1.4; public GHCR images; Docker and Cloudflare deployment.
+- CI/CD: build and test on pull requests; releases v0.1 through v1.4.1; public GHCR images; Docker and Cloudflare deployment.
 
 ## Architecture
 
@@ -48,18 +48,18 @@ The eligibility rule is pure and reusable. Services compose repositories, and th
 - CodeQL passes; it caught the API CSRF gap, which was fixed with anti-forgery validation.
 - The container scan and SPDX SBOM workflow is in place and the security workflow passes.
 - Dependency review is blocked because the repository dependency graph is off and the available token cannot change security settings; the vulnerable-package scan is the fallback.
-- The 1,000-record eligibility baseline runs under 100 ms. The 50-concurrent load check measured p95 83.5 ms.
+- The 1,000-record eligibility baseline runs under 100 ms. The v1.4.1 50-concurrent load check measured p95 106.1 ms.
 - The PostgreSQL backup restored to a scratch database with matching counts: 4 persons, 8 records, 1 exception, and 0 notification reads.
 - Accessibility marker checks passed for language, skip link, viewport, navigation label, form labels, pagination state, and table headers.
-- Main reached 161 commits; the 120-commit target is met.
+- Main reached 167 commits; the 120-commit target is met.
 - Known gaps: a full browser E2E suite, a formal screen-reader and contrast audit, the dependency graph, and manual token rotation.
 
 ## Deployment
 
-- The v1.4 image is the final release for this delivery.
+- The v1.4.1 image is the final release for this delivery.
 - The image is deployed through the Docker Compose stack and Cloudflare Tunnel.
 - `https://labeligibility.hakandavdav.dev/health` returns HTTP 200, and the main pages were checked after deployment.
-- The v1.3 image carried the completed product scope; v1.4 adds the customer profile, pass, dashboard, and visual refresh.
+- The v1.3 image carried the completed product scope; v1.4.1 adds the customer profile, pass, dashboard, and visual refresh.
 
 ## Post-v1.3 improvements
 

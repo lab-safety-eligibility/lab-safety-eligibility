@@ -53,6 +53,7 @@ The baseline covers US-01 to US-06 as described in `requirements.md`.
 | 2026-12-31 | Person profile, printable pass, and eligibility-check audit | #75 | #77 |
 | 2026-12-31 | Dashboard compliance snapshot and visual refresh | #76 | #78 |
 | 2026-12-31 | Final v1.4 report and release | #79 | #80 |
+| 2026-12-31 | v1.4.1 image publish retry | - | - |
 
 ## CR-01 — Chemistry labs require Chemical Waste Management
 

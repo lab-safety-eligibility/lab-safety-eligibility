@@ -34,7 +34,7 @@ Total: 44 tests. The suite includes PostgreSQL 16 repository and seeder tests an
 
 ## Operational checks
 
-- Load: 200 requests at 50 concurrent against `/Eligibility`; p95 83.5 ms on v1.3.
+- Load: 200 requests at 50 concurrent against `/Eligibility`; p95 106.1 ms on v1.4.1.
 - Backup/restore: a custom-format dump restored to a scratch database; source and restored counts matched.
 - Accessibility: eight marker checks passed; the full checklist is in `docs/accessibility-checklist.md`.
 

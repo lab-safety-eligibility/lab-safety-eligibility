@@ -21,6 +21,6 @@ Stretch: US-10 to US-14, load test, SBOM, and container scan.
 - v1.2 added the first quality-gate round.
 - v1.3 added the completed UI, US-10 to US-14, the report, notifications, API, and CSV import.
 - v1.4 adds the customer profile, printable pass, eligibility-check audit, dashboard compliance, and visual refresh.
-- Main reached 161 commits; the 120-commit target is met.
+- Main reached 167 commits; the 120-commit target is met.
 - Remaining: browser E2E, formal screen-reader/contrast audit, dependency graph, and manual token rotation.
 - Stretch US-10 to US-14 and the v1.4 customer requests were delivered.
