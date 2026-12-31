@@ -1,4 +1,5 @@
 using Business.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Shared.Repositories;
 
@@ -19,6 +20,7 @@ public class AuditController : Controller
         return View(entries);
     }
 
+    [Authorize(Roles = "Coordinator,Technician")]
     public async Task<IActionResult> Export()
     {
         var entries = await _audit.ListRecentAsync(1000);

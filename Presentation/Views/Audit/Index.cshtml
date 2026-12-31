@@ -5,7 +5,10 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">Audit history</h1>
-    <a class="btn btn-outline-primary" asp-action="Export">Export CSV</a>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a class="btn btn-outline-primary" asp-action="Export">Export CSV</a>
+    }
 </div>
 
 @if (Model.Count == 0)
