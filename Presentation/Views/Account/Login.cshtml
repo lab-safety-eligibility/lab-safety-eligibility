@@ -3,11 +3,11 @@
     ViewData["Title"] = "Sign in";
 }
 
-<h1 class="h3">Sign in</h1>
-<p class="text-muted">Use your lab account to continue.</p>
-
-<div class="row">
-    <div class="col-md-5">
+<div class="auth-card card mx-auto mt-4">
+    <div class="card-body">
+        <p class="text-uppercase text-muted small mb-1">Lab Safety Eligibility</p>
+        <h1 class="h3">Sign in</h1>
+        <p class="text-muted">Use your lab account to continue.</p>
         <form asp-action="Login" method="post">
             <input type="hidden" asp-for="ReturnUrl" />
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
@@ -21,7 +21,7 @@
                 <input asp-for="Password" class="form-control" autocomplete="current-password" />
                 <span asp-validation-for="Password" class="text-danger"></span>
             </div>
-            <button type="submit" class="btn btn-primary">Sign in</button>
+            <button type="submit" class="btn btn-primary w-100">Sign in</button>
         </form>
     </div>
 </div>
