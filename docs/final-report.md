@@ -9,11 +9,22 @@
 - Deployment: https://labeligibility.hakandavdav.dev/
 - Health: https://labeligibility.hakandavdav.dev/health
 
+## Team
+
+| Name | Student ID | Role |
+|---|---|---|
+| Hakan Davdav | 220316066 | DevOps, CI/CD, and delivery |
+| Beşir Seçilmiş | 220316030 | Test strategy and quality |
+| Alihan Esentaş | 220316034 | Requirements and client communication |
+| Mahmut Esat Kocabey | 210316062 | Design and UI/UX |
+
+> _Client (not a team member): İsmail Esat Uluöz (220316041), Lab Coordinator._
+
 ## Project and scope
 
 Lab Safety Eligibility is an ASP.NET Core MVC application for a laboratory coordinator. It tracks safety training, checks whether a person is eligible for a lab, handles time-limited exceptions, records audit history, reports compliance, and manages the reference data.
 
-The client is İsmail Esat Uluöz, Lab Coordinator. Alihan Esentaş relayed requirements and feedback. The client was simulated as allowed by the assignment; no real meetings or statements were invented.
+The client is İsmail Esat Uluöz (220316041), Lab Coordinator — a client, not a team member. Alihan Esentaş relayed requirements and feedback. The client was simulated as allowed by the assignment; no real meetings or statements were invented.
 
 The delivered MVP covers a coherent end-to-end workflow:
 
