@@ -18,7 +18,8 @@ Last updated: 28 December 2026
 | Load check | 200 requests at 50 concurrent; p95 24.8 ms against the deployed eligibility page |
 | Backup and restore | PostgreSQL dump restored to a scratch database; 4 persons, 8 records, and 1 audit entry matched |
 | Accessibility markers | 8 checks passed on the deployed pages |
-| CodeQL and dependency review | Workflows added; results appear in the Security tab |
+| CodeQL | Workflow added; results appear in the Security tab |
+| Dependency review | Blocked by repository settings; the vulnerable-package scan is the fallback |
 | Container scan and SBOM | Trivy and SPDX SBOM workflow added |
 | Integration database | Testcontainers PostgreSQL 16 |
 

@@ -5,7 +5,7 @@ Date: 31 December 2026
 ## Workflows
 
 - `codeql.yml` runs CodeQL analysis for C# on pushes, pull requests, and a weekly schedule.
-- `dependency-review.yml` reviews dependency changes on pull requests and fails on high-severity additions.
+- The dependency-review action is not enabled because the repository dependency graph is off and the available token cannot change security settings. The vulnerable-package scan remains the dependency gate.
 - `security.yml` builds the image, runs a Trivy high/critical scan, uploads SARIF, and publishes an SPDX SBOM artifact.
 
 ## Application controls
