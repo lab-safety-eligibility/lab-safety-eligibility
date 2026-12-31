@@ -95,6 +95,30 @@ public class SmokeTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task ImportRequiresSignIn()
+    {
+        var response = await _client.GetAsync("/TrainingRecords/Import");
+
+        Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task EligibilityApiReturnsResult()
+    {
+        using var scope = _factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<LabSafetyDbContext>();
+        var person = await db.Persons.FirstAsync();
+        var lab = await db.Labs.FirstAsync();
+
+        var response = await _client.GetAsync(
+            $"/api/eligibility?personId={person.Id}&labId={lab.Id}&date=2026-12-31");
+        var json = await response.Content.ReadAsStringAsync();
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Contains("isEligible", json);
+    }
+
+    [Fact]
     public async Task ReportsAndNotificationsRequireSignIn()
     {
         var reports = await _client.GetAsync("/Reports");
@@ -141,7 +165,7 @@ public class SmokeTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.OK, export.StatusCode);
         Assert.Equal("text/csv", export.Content.Headers.ContentType?.MediaType);
 
-        foreach (var path in new[] { "/Manage", "/Persons", "/TrainingTypes", "/LabCategories", "/Labs", "/Reports", "/Notifications" })
+        foreach (var path in new[] { "/Manage", "/Persons", "/TrainingTypes", "/LabCategories", "/Labs", "/Reports", "/Notifications", "/TrainingRecords/Import" })
         {
             var page = await _client.GetAsync(path);
             Assert.Equal(HttpStatusCode.OK, page.StatusCode);
