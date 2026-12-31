@@ -14,16 +14,65 @@ public class PersonsController : Controller
 {
     private readonly LabSafetyDbContext _db;
     private readonly AuditService _audit;
+    private readonly IEligibilityService _eligibility;
 
-    public PersonsController(LabSafetyDbContext db, AuditService audit)
+    public PersonsController(LabSafetyDbContext db, AuditService audit, IEligibilityService eligibility)
     {
         _db = db;
         _audit = audit;
+        _eligibility = eligibility;
     }
 
     public async Task<IActionResult> Index()
     {
         return View(await _db.Persons.OrderBy(x => x.FullName).ToListAsync());
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Details(Guid id)
+    {
+        var person = await _db.Persons.FindAsync(id);
+        if (person is null)
+        {
+            return NotFound();
+        }
+
+        var trainings = await _db.TrainingRecords
+            .Include(x => x.TrainingType)
+            .Where(x => x.PersonId == id)
+            .OrderBy(x => x.ExpiresOn)
+            .ToListAsync();
+
+        var exceptions = await _db.AccessExceptions
+            .Include(x => x.LabCategory)
+            .Where(x => x.PersonId == id)
+            .OrderByDescending(x => x.CreatedAt)
+            .ToListAsync();
+
+        var labs = await _db.Labs
+            .Include(x => x.LabCategory)
+            .ThenInclude(x => x.RequiredTrainings)
+            .OrderBy(x => x.Name)
+            .ToListAsync();
+
+        var asOf = DateOnly.FromDateTime(DateTime.UtcNow);
+        var rows = labs
+            .Select(lab => new PersonLabEligibilityRow(
+                lab,
+                _eligibility.Check(
+                    trainings,
+                    lab.LabCategory.RequiredTrainings.Select(x => x.TrainingTypeId),
+                    asOf)))
+            .ToList();
+
+        return View(new PersonProfileViewModel
+        {
+            Person = person,
+            Trainings = trainings,
+            Exceptions = exceptions,
+            LabEligibility = rows,
+            AsOf = asOf
+        });
     }
 
     [HttpGet]
